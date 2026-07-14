@@ -41,7 +41,9 @@
             border-bottom: 1px solid rgba(212, 175, 55, 0.3);
         }
 
-        .top-bar span strong { color: var(--gold); }
+        .top-bar span strong {
+            color: var(--gold);
+        }
 
         header {
             background: linear-gradient(135deg, var(--bordeaux-dark) 0%, var(--bordeaux) 100%);
@@ -57,7 +59,7 @@
             font-weight: 800;
             letter-spacing: 1px;
             margin-bottom: 10px;
-            text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
         }
 
         header h2 {
@@ -95,7 +97,7 @@
             border-radius: 12px;
             border: 1px solid #e1e8ed;
             overflow: hidden;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
         }
 
         .card-header {
@@ -121,8 +123,15 @@
         }
 
         @keyframes blink {
-            0%, 100% { opacity: 0.3; }
-            50% { opacity: 1; }
+
+            0%,
+            100% {
+                opacity: 0.3;
+            }
+
+            50% {
+                opacity: 1;
+            }
         }
 
         .time-bar {
@@ -146,7 +155,7 @@
             font-size: 20px;
             border-radius: 8px;
             margin-top: 15px;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.02);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.02);
             text-transform: uppercase;
             letter-spacing: 0.5px;
         }
@@ -157,7 +166,7 @@
             border-radius: 12px;
             padding: 20px 25px;
             margin-top: 25px;
-            box-shadow: 0 8px 20px rgba(107,15,26,0.08);
+            box-shadow: 0 8px 20px rgba(107, 15, 26, 0.08);
         }
 
         .commitments-box::before {
@@ -169,7 +178,7 @@
             font-weight: 800;
             margin-bottom: 15px;
             text-transform: uppercase;
-            border-bottom: 2px dashed rgba(212,175,55,0.5);
+            border-bottom: 2px dashed rgba(212, 175, 55, 0.5);
             padding-bottom: 12px;
             letter-spacing: 1px;
         }
@@ -191,7 +200,9 @@
             line-height: 1.5;
         }
 
-        .commitments-list li:last-child { margin-bottom: 0; }
+        .commitments-list li:last-child {
+            margin-bottom: 0;
+        }
 
         .commitments-list li .icon {
             color: var(--gold);
@@ -205,7 +216,7 @@
             align-items: center;
             border-radius: 50%;
             flex-shrink: 0;
-            box-shadow: 0 3px 6px rgba(0,0,0,0.15);
+            box-shadow: 0 3px 6px rgba(0, 0, 0, 0.15);
         }
 
         table {
@@ -226,7 +237,9 @@
             word-wrap: break-word;
         }
 
-        th:not(:last-child) { border-right: 1px solid #dee2e6; }
+        th:not(:last-child) {
+            border-right: 1px solid #dee2e6;
+        }
 
         td {
             padding: 18px 16px;
@@ -237,8 +250,13 @@
             word-wrap: break-word;
         }
 
-        td:not(:last-child) { border-right: 1px solid #edf0f2; }
-        tr:hover td { background-color: var(--gold-light); }
+        td:not(:last-child) {
+            border-right: 1px solid #edf0f2;
+        }
+
+        tr:hover td {
+            background-color: var(--gold-light);
+        }
 
         .gold-type {
             color: var(--bordeaux);
@@ -246,11 +264,18 @@
             padding-left: 30px;
         }
 
-        .price-buy { color: #2f9e44; }
-        .price-sell { color: #e03131; }
+        .price-buy {
+            color: #2f9e44;
+        }
+
+        .price-sell {
+            color: #e03131;
+        }
 
         /* Ẩn hàng chỉ hiện trên web khi được đánh dấu ẩn */
-        tr.hide-web { display: none !important; }
+        tr.hide-web {
+            display: none !important;
+        }
 
         /* ===== NÚT LIÊN HỆ NỔI ===== */
         .floating-contact {
@@ -273,21 +298,21 @@
             color: white;
             font-size: 15px;
             font-weight: 700;
-            box-shadow: 0 6px 20px rgba(0,0,0,0.28);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.28);
             transition: all 0.3s ease;
-            border: 2px solid rgba(255,255,255,0.25);
+            border: 2px solid rgba(255, 255, 255, 0.25);
             white-space: nowrap;
         }
 
         .float-btn:hover {
             transform: translateX(6px) scale(1.04);
-            box-shadow: 0 10px 28px rgba(0,0,0,0.35);
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
         }
 
         .float-icon {
             width: 34px;
             height: 34px;
-            background: rgba(255,255,255,0.22);
+            background: rgba(255, 255, 255, 0.22);
             border-radius: 50%;
             display: flex;
             align-items: center;
@@ -303,8 +328,13 @@
             letter-spacing: 0.3px;
         }
 
-        .float-zalo { background: linear-gradient(135deg, #0068ff, #0052d4); }
-        .float-phone { background: linear-gradient(135deg, #2f9e44, #1d6e2e); }
+        .float-zalo {
+            background: linear-gradient(135deg, #0068ff, #0052d4);
+        }
+
+        .float-phone {
+            background: linear-gradient(135deg, #2f9e44, #1d6e2e);
+        }
 
         /* TradingView & tóm tắt */
         .tradingview-container {
@@ -318,7 +348,7 @@
             border-radius: 12px;
             border: 1px solid #e1e8ed;
             overflow: hidden;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
             margin-bottom: 20px;
         }
 
@@ -343,42 +373,6 @@
             display: inline-block;
         }
 
-        .summary-header {
-            background: var(--bordeaux);
-            color: var(--gold);
-            padding: 12px 20px;
-            font-size: 15px;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-        }
-
-        .summary-table { width: 100%; border-collapse: collapse; }
-
-        .summary-table td {
-            padding: 15px 20px;
-            text-align: left;
-            font-size: 16px;
-            border-bottom: 1px solid #edf0f2;
-            font-weight: 500;
-        }
-
-        .summary-table td:first-child {
-            width: 45%;
-            color: #555;
-            background-color: #fcfcfc;
-            border-right: 1px solid #edf0f2;
-        }
-
-        .summary-table td:last-child {
-            width: 55%;
-            color: var(--bordeaux-dark);
-            font-weight: 700;
-        }
-
-        .summary-table tr:last-child td { border-bottom: none; }
-        .summary-table small { font-weight: normal; color: #777; font-size: 13px; }
-
         /* BẢN ĐỒ */
         .map-section {
             max-width: 1100px;
@@ -402,7 +396,7 @@
             border-radius: 12px;
             overflow: hidden;
             border: 2px solid #e1e8ed;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
             height: 400px;
         }
 
@@ -436,44 +430,169 @@
 
         /* MOBILE */
         @media (max-width: 767px) {
-            .top-bar { display: none; }
-            header { padding: 20px 10px; }
-            header h1 { font-size: 28px; }
-            header h2 { font-size: 12px; margin-bottom: 6px; }
-            header h2.sub-title { font-size: 10px; }
-            .marquee-box { font-size: 12px; padding: 8px 0; }
-            .main-container { margin: 15px auto; padding: 0 8px; }
-            .card-header { font-size: 16px; padding: 12px; }
-            .time-bar { font-size: 11px; padding: 8px; }
-            th { font-size: 11px; padding: 10px 4px; }
-            td { font-size: 14px; padding: 12px 4px; }
-            .gold-type { padding-left: 8px !important; font-size: 13px; }
-            table th:nth-child(1), table td:nth-child(1) { width: 40% !important; text-align: left; }
-            table th:nth-child(2), table td:nth-child(2) { width: 30% !important; }
-            table th:nth-child(3), table td:nth-child(3) { width: 30% !important; }
-            .negotiable-box { font-size: 13px !important; padding: 10px; margin-top: 12px; }
-            .commitments-box { padding: 15px; margin-top: 20px; }
-            .commitments-box::before { font-size: 15px; margin-bottom: 12px; padding-bottom: 10px; }
-            .commitments-list li { font-size: 14px; gap: 10px; }
-            .commitments-list li .icon { width: 26px; height: 26px; font-size: 14px; }
+            .top-bar {
+                display: none;
+            }
+
+            header {
+                padding: 20px 10px;
+            }
+
+            header h1 {
+                font-size: 28px;
+            }
+
+            header h2 {
+                font-size: 12px;
+                margin-bottom: 6px;
+            }
+
+            header h2.sub-title {
+                font-size: 10px;
+            }
+
+            .marquee-box {
+                font-size: 12px;
+                padding: 8px 0;
+            }
+
+            .main-container {
+                margin: 15px auto;
+                padding: 0 8px;
+            }
+
+            .card-header {
+                font-size: 16px;
+                padding: 12px;
+            }
+
+            .time-bar {
+                font-size: 11px;
+                padding: 8px;
+            }
+
+            th {
+                font-size: 11px;
+                padding: 10px 4px;
+            }
+
+            td {
+                font-size: 14px;
+                padding: 12px 4px;
+            }
+
+            .gold-type {
+                padding-left: 8px !important;
+                font-size: 13px;
+            }
+
+            table th:nth-child(1),
+            table td:nth-child(1) {
+                width: 40% !important;
+                text-align: left;
+            }
+
+            table th:nth-child(2),
+            table td:nth-child(2) {
+                width: 30% !important;
+            }
+
+            table th:nth-child(3),
+            table td:nth-child(3) {
+                width: 30% !important;
+            }
+
+            .negotiable-box {
+                font-size: 13px !important;
+                padding: 10px;
+                margin-top: 12px;
+            }
+
+            .commitments-box {
+                padding: 15px;
+                margin-top: 20px;
+            }
+
+            .commitments-box::before {
+                font-size: 15px;
+                margin-bottom: 12px;
+                padding-bottom: 10px;
+            }
+
+            .commitments-list li {
+                font-size: 14px;
+                gap: 10px;
+            }
+
+            .commitments-list li .icon {
+                width: 26px;
+                height: 26px;
+                font-size: 14px;
+            }
 
             /* Nút liên hệ mobile: icon tròn, ẩn text */
-            .floating-contact { bottom: 20px; left: 12px; gap: 10px; }
-            .float-btn { padding: 10px; width: 52px; height: 52px; justify-content: center; border-radius: 50%; }
-            .float-text { display: none; }
-            .float-icon { background: transparent; width: auto; height: auto; font-size: 22px; }
+            .floating-contact {
+                bottom: 20px;
+                left: 12px;
+                gap: 10px;
+            }
 
-            .tradingview-container, .map-section { padding: 0 8px; margin: 20px auto; }
-            .tradingview-header, .summary-header { font-size: 13px; padding: 10px; }
-            .summary-table td { padding: 10px; font-size: 13px; }
-            .summary-table td:first-child { width: 50%; }
-            .summary-table td:last-child { width: 50%; }
-            .map-section h3 { font-size: 18px; }
-            .map-wrapper { height: 280px; }
-            footer { padding: 30px 15px; margin-top: 30px; }
-            footer h3 { font-size: 16px; }
-            footer p { font-size: 13px; }
-            .footer-hotline { font-size: 15px; padding: 10px 20px; margin-top: 15px; }
+            .float-btn {
+                padding: 10px;
+                width: 52px;
+                height: 52px;
+                justify-content: center;
+                border-radius: 50%;
+            }
+
+            .float-text {
+                display: none;
+            }
+
+            .float-icon {
+                background: transparent;
+                width: auto;
+                height: auto;
+                font-size: 22px;
+            }
+
+            .tradingview-container,
+            .map-section {
+                padding: 0 8px;
+                margin: 20px auto;
+            }
+
+            .tradingview-header {
+                font-size: 13px;
+                padding: 10px;
+            }
+
+            .map-section h3 {
+                font-size: 18px;
+            }
+
+            .map-wrapper {
+                height: 280px;
+            }
+
+            footer {
+                padding: 30px 15px;
+                margin-top: 30px;
+            }
+
+            footer h3 {
+                font-size: 16px;
+            }
+
+            footer p {
+                font-size: 13px;
+            }
+
+            .footer-hotline {
+                font-size: 15px;
+                padding: 10px 20px;
+                margin-top: 15px;
+            }
         }
     </style>
 
@@ -485,8 +604,8 @@
 
     <!-- Nút liên hệ nổi -->
     <div class="floating-contact">
-        <a href="https://zalo.me/0989865333" target="_blank" rel="noopener noreferrer"
-            class="float-btn float-zalo" title="Chat Zalo 0989.865.333">
+        <a href="https://zalo.me/0989865333" target="_blank" rel="noopener noreferrer" class="float-btn float-zalo"
+            title="Chat Zalo 0989.865.333">
             <span class="float-icon">Z</span>
             <span class="float-text">Chat Zalo</span>
         </a>
@@ -509,7 +628,8 @@
 
     <div class="marquee-box">
         <marquee behavior="scroll" direction="left" scrollamount="5">
-            CÔNG TY TNHH MTV THUẬN PHÁT TUYÊN QUANG - MÃ SỐ THUẾ: 5000900828 - ĐỊA CHỈ: SỐ 259 NGUYỄN TẤT THÀNH, XÃ NÀ HANG, TỈNH TUYÊN QUANG.
+            CÔNG TY TNHH MTV THUẬN PHÁT TUYÊN QUANG - MÃ SỐ THUẾ: 5000900828 - ĐỊA CHỈ: SỐ 259 NGUYỄN TẤT THÀNH, XÃ NÀ
+            HANG, TỈNH TUYÊN QUANG.
         </marquee>
     </div>
 
@@ -523,8 +643,10 @@
                 <thead>
                     <tr>
                         <th>Sản phẩm vàng</th>
-                        <th>Mua vào<br><small style="font-size:12px;font-weight:normal;opacity:0.8;">(VNĐ/Chỉ)</small></th>
-                        <th>Bán ra<br><small style="font-size:12px;font-weight:normal;opacity:0.8;">(VNĐ/Chỉ)</small></th>
+                        <th>Mua vào<br><small style="font-size:12px;font-weight:normal;opacity:0.8;">(VNĐ/Chỉ)</small>
+                        </th>
+                        <th>Bán ra<br><small style="font-size:12px;font-weight:normal;opacity:0.8;">(VNĐ/Chỉ)</small>
+                        </th>
                     </tr>
                 </thead>
                 <tbody id="web-table-body"></tbody>
@@ -535,11 +657,16 @@
 
         <div class="commitments-box">
             <ul class="commitments-list">
-                <li><span class="icon">🏅</span> Vàng nhẫn tròn Kim Bảo là sản phẩm vàng trang sức mỹ nghệ được sản xuất tại công ty TNHH MTV Thuận Phát Tuyên Quang theo TCCS 01:2026/THUANPHATTQ.</li>
-                <li><span class="icon">🔬</span> 100% vàng được kiểm định bằng máy móc hiện đại, đảm bảo hàm lượng đúng như cam kết. Quý khách có thể kiểm tra trực tiếp tại cửa hàng.</li>
-                <li><span class="icon">💎</span> Giá cả minh bạch, rõ ràng. Mua bán nhanh chóng, thuận tiện. Hỗ trợ thu lại giá cao (tất cả các thương hiệu) hoặc đổi sang vàng mới, chất lượng cao.</li>
-                <li><span class="icon">↻</span> Giao dịch an toàn, uy tín. Đầy đủ hoá đơn, giấy đảm bảo, giấy kiểm định (nếu khách hàng có yêu cầu).</li>
-                <li><span class="icon">🤝</span> Tư vấn, hỗ trợ khách hàng nhanh chóng, chuyên nghiệp 24/7. Vệ sinh làm mới miễn phí với sản phẩm do cửa hàng cung cấp.</li>
+                <li><span class="icon">🏅</span> Vàng nhẫn tròn Kim Bảo là sản phẩm vàng trang sức mỹ nghệ được sản xuất
+                    tại công ty TNHH MTV Thuận Phát Tuyên Quang theo TCCS 01:2026/THUANPHATTQ.</li>
+                <li><span class="icon">🔬</span> 100% vàng được kiểm định bằng máy móc hiện đại, đảm bảo hàm lượng đúng
+                    như cam kết. Quý khách có thể kiểm tra trực tiếp tại cửa hàng.</li>
+                <li><span class="icon">💎</span> Giá cả minh bạch, rõ ràng. Mua bán nhanh chóng, thuận tiện. Hỗ trợ thu
+                    lại giá cao (tất cả các thương hiệu) hoặc đổi sang vàng mới, chất lượng cao.</li>
+                <li><span class="icon">↻</span> Giao dịch an toàn, uy tín. Đầy đủ hoá đơn, giấy đảm bảo, giấy kiểm định
+                    (nếu khách hàng có yêu cầu).</li>
+                <li><span class="icon">🤝</span> Tư vấn, hỗ trợ khách hàng nhanh chóng, chuyên nghiệp 24/7. Vệ sinh làm
+                    mới miễn phí với sản phẩm do cửa hàng cung cấp.</li>
             </ul>
         </div>
     </div>
@@ -557,33 +684,6 @@
             </div>
         </div>
 
-        <div class="tradingview-box">
-            <div class="summary-header">BẢNG TÓM TẮT THÔNG TIN QUY ĐỔI GIÁ VÀNG THẾ GIỚI</div>
-            <table class="summary-table">
-                <tbody>
-                    <tr>
-                        <td>Giá thời điểm hiện tại<br><small>(Đơn vị: USD/Ounce)</small></td>
-                        <td id="sum-price-usd">Đang cập nhật...</td>
-                    </tr>
-                    <tr>
-                        <td>Biến động 24h qua<br><small>(Quy ra % và USD)</small></td>
-                        <td id="sum-change">Đang cập nhật...</td>
-                    </tr>
-                    <tr>
-                        <td>Giá quy đổi 1 Ounce<br><small>(Quy ra VNĐ theo tỷ giá USD/VND hiện hành)</small></td>
-                        <td id="sum-price-ounce-vnd" style="color:#d9534f;">Đang cập nhật...</td>
-                    </tr>
-                    <tr>
-                        <td>Trọng lượng quy đổi</td>
-                        <td id="sum-weight-conv">1 Ounce &approx; 0.8294 Lượng vàng<br><small>(hay 1 Lượng &approx; 1.20565 Ounce)</small></td>
-                    </tr>
-                    <tr>
-                        <td>Giá quy đổi 1 Lượng (Cây)<br><small>(Quy ra VNĐ)</small></td>
-                        <td id="sum-price-tael-vnd" style="color:#2f9e44;font-size:18px;">Đang cập nhật...</td>
-                    </tr>
-                </tbody>
-            </table>
-        </div>
     </div>
 
     <div class="map-section">
@@ -626,8 +726,8 @@
 
         const fallbackData = [
             { name: "Vàng Nhẫn Kim Bảo 9999", buy: "7,850,000", sell: "8,020,000" },
-            { name: "Vàng Nữ Trang 24K",       buy: "7,700,000", sell: "7,950,000" },
-            { name: "Vàng Công Nghệ Ý 18K",    buy: "5,800,000", sell: "6,050,000" }
+            { name: "Vàng Nữ Trang 24K", buy: "7,700,000", sell: "7,950,000" },
+            { name: "Vàng Công Nghệ Ý 18K", buy: "5,800,000", sell: "6,050,000" }
         ];
 
         db.ref('kimbao_sync_data').on('value', (snapshot) => {
@@ -641,7 +741,7 @@
             list.forEach(item => {
                 let rowClass = '';
                 if (item.showWeb === false) rowClass += ' hide-web';
-                if (item.showTv  === false) rowClass += ' hide-tv';
+                if (item.showTv === false) rowClass += ' hide-tv';
                 tbody.innerHTML += `<tr class="${escapeHTML(rowClass.trim())}">
                     <td class="gold-type"><strong>${escapeHTML(item.name)}</strong></td>
                     <td class="price-buy">${escapeHTML(item.buy)}</td>
@@ -663,50 +763,6 @@
             negEl.style.display = (serverData.web_negotiable_visible === false) ? 'none' : '';
         });
 
-        // Tóm tắt giá vàng thế giới
-        async function updateGoldSummary() {
-            try {
-                let exchangeRate = 26398;
-                try {
-                    const fxRes = await fetch("https://open.er-api.com/v6/latest/USD");
-                    const fxData = await fxRes.json();
-                    if (fxData && fxData.rates && fxData.rates.VND) exchangeRate = fxData.rates.VND;
-                } catch (e) {}
-
-                const res = await fetch("https://api.binance.com/api/v3/ticker/24hr?symbol=PAXGUSDT");
-                const data = await res.json();
-
-                if (data && data.lastPrice) {
-                    const currentPriceUSD = parseFloat(data.lastPrice);
-                    const changeUSD = parseFloat(data.priceChange);
-                    const changePct = parseFloat(data.priceChangePercent);
-                    const troyOunceToTaels = 1.205653;
-
-                    document.getElementById('sum-price-usd').innerHTML =
-                        `<strong>${currentPriceUSD.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</strong> USD/Ounce`;
-
-                    const isUp = changeUSD >= 0;
-                    const trend = isUp ? '▲' : '▼';
-                    const color = isUp ? '#2f9e44' : '#e03131';
-                    const sign = isUp ? '+' : '';
-                    document.getElementById('sum-change').innerHTML =
-                        `<span style="color:${color};font-weight:bold;">${trend} ${sign}${changeUSD.toFixed(2)} USD (${sign}${changePct.toFixed(2)}%)</span>`;
-
-                    const priceOunceVND = currentPriceUSD * exchangeRate;
-                    document.getElementById('sum-price-ounce-vnd').innerHTML =
-                        `<strong>${Math.round(priceOunceVND).toLocaleString('vi-VN')}</strong> VNĐ <br><small style="color:#777;">(Tỷ giá tham khảo: 1 USD = ${exchangeRate.toLocaleString('vi-VN')} VNĐ)</small>`;
-
-                    const priceTaelVND = priceOunceVND * troyOunceToTaels;
-                    document.getElementById('sum-price-tael-vnd').innerHTML =
-                        `<strong>${Math.round(priceTaelVND).toLocaleString('vi-VN')}</strong> VNĐ`;
-                }
-            } catch (error) {
-                document.getElementById('sum-price-usd').innerHTML = "<span style='color:red;'>Đang cập nhật dữ liệu...</span>";
-            }
-        }
-
-        updateGoldSummary();
-        setInterval(updateGoldSummary, 300000);
     </script>
     <script src="security.js"></script>
 </body>
