@@ -17,20 +17,19 @@
             /* Cấu hình TV mặc định */
             --tv-bg-main: #4a0911;
             --tv-brand-txt: #d4af37;
-            --tv-addr-txt: #ffffff;
+            --tv-addr-txt: #e8d08a;
             --tv-hl-bg: #6b0f1a;
             --tv-hl-txt: #d4af37;
             --tv-hl-border: #d4af37;
             --tv-card-border: #d4af37;
-            --tv-card-bg: #ffffff;
-            --tv-th-bg: #f4f6f8;
-            --tv-th-txt: #555555;
-            --tv-td-txt: #222222;
-            --tv-td-border: #edf0f2;
-            --tv-mar-bg: #1a0205;
-            --tv-mar-txt: #d4af37;
-            --tv-mar-border: #d4af37;
-            --tv-marquee-duration: 25s;
+            --tv-card-bg: #5c0d18;
+            --tv-th-bg: #3d0710;
+            --tv-th-txt: #e8c766;
+            --tv-td-txt: #d4af37;
+            --tv-td-border: #9c7a2a;
+            --tv-col-border: #7c3022;
+            --tv-row-a: #5c0d18;
+            --tv-row-b: #721422;
         }
 
         * {
@@ -96,8 +95,10 @@
         body.tv-mode header {
             flex-shrink: 0;
             /* Không cho phép header bị bóp méo */
-            padding: 25px 40px 10px 40px;
+            /* Lề trái/phải bằng nhau để tên thương hiệu và địa chỉ nằm chính giữa, không đè lên đồng hồ */
+            padding: 25px 240px 10px 240px;
             position: relative;
+            text-align: center;
         }
 
         body.tv-mode header h1 {
@@ -106,6 +107,17 @@
             letter-spacing: 2px;
             text-transform: uppercase;
             font-weight: 800;
+        }
+
+        /* HIỆU ỨNG VÀNG ÁNH KIM (tự tắt trên trình duyệt TV không hỗ trợ, khi đó dùng màu vàng trơn) */
+        @supports ((-webkit-background-clip: text) or (background-clip: text)) {
+            body.tv-mode header h1 {
+                background-image: linear-gradient(180deg, #fff3c4 0%, #f1d77a 30%, var(--tv-brand-txt) 55%, #a8841f 80%, #e8c766 100%);
+                -webkit-background-clip: text;
+                background-clip: text;
+                -webkit-text-fill-color: transparent;
+                filter: drop-shadow(1px 2px 2px rgba(0, 0, 0, 0.55));
+            }
         }
 
         body.tv-mode .tv-address-sub {
@@ -126,18 +138,6 @@
             gap: 12px;
         }
 
-        body.tv-mode .tv-fixed-hotline {
-            display: flex !important;
-            background-color: var(--tv-hl-bg);
-            color: var(--tv-hl-txt);
-            border: 3px solid var(--tv-hl-border);
-            padding: 10px 28px;
-            font-size: 24px;
-            font-weight: 900;
-            border-radius: 40px;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
-        }
-
         body.tv-mode .tv-clock {
             color: var(--tv-brand-txt);
             font-size: 32px;
@@ -150,12 +150,13 @@
         /* KHUNG CHỨA CHÍNH TỰ ĐỘNG ĐIỀN ĐẦY KHÔNG GIAN TRỐNG */
         body.tv-mode .main-container {
             flex-grow: 1;
-            /* Chiếm 100% không gian giữa Header và Footer */
+            /* Chiếm 100% không gian từ Header xuống đáy màn hình */
             display: flex;
             flex-direction: column;
-            max-width: 96%;
+            /* Tràn sát mép màn hình: dải màu các dòng chạy từ mép trái sang mép phải, không còn lề tạo cảm giác khung */
+            max-width: 100%;
             width: 100%;
-            margin: 10px auto 20px auto;
+            margin: 10px 0 0 0;
             padding: 0;
             min-height: 0;
             /* Quan trọng để bảng bên trong không tràn ra ngoài */
@@ -165,10 +166,8 @@
             flex-grow: 1;
             display: flex;
             flex-direction: column;
-            border: 3px solid var(--tv-card-border);
-            background-color: var(--tv-card-bg);
-            border-radius: 16px;
-            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+            /* Không dùng khung: không nền riêng, không bo góc, không bóng đổ — bảng nằm thẳng trên nền chính */
+            background-color: transparent;
             overflow: hidden;
             /* Cắt bỏ mọi thứ tràn ra */
         }
@@ -181,6 +180,7 @@
             padding: 14px;
             font-weight: 700;
             text-align: center;
+            text-shadow: 0 0 10px rgba(212, 175, 55, 0.35), 1px 2px 2px rgba(0, 0, 0, 0.6);
         }
 
         body.tv-mode .time-bar {
@@ -188,11 +188,10 @@
             font-size: 18px;
             padding: 8px;
             text-align: center;
-            background-color: var(--gold-light);
-            color: var(--bordeaux);
+            background-color: var(--bordeaux-dark);
+            color: #e8c766;
             font-style: italic;
             font-weight: 600;
-            border-bottom: 2px solid var(--tv-td-border);
         }
 
         /* LỚP BỌC BẢNG (Giúp bảng chiếm trọn không gian dư) */
@@ -218,13 +217,20 @@
             color: var(--tv-th-txt);
             text-transform: uppercase;
             font-weight: 700;
-            border-bottom: 3px solid #dbdee0;
             height: 1px;
             /* Mẹo CSS để thead chiếm không gian nhỏ nhất có thể */
         }
 
-        body.tv-mode th:not(:last-child) {
-            border-right: 2px solid rgba(0, 0, 0, 0.08);
+        /* Mép trên và mép dưới hàng tiêu đề cột: đường kẻ nhỏ màu vàng */
+        body.tv-mode thead th {
+            border-top: 1px solid var(--tv-td-border);
+            border-bottom: 1px solid var(--tv-td-border);
+        }
+
+        /* Ngăn cách giữa các cột: đường kẻ nhỏ, mờ */
+        body.tv-mode th:not(:last-child),
+        body.tv-mode td:not(:last-child) {
+            border-right: 1px solid var(--tv-col-border);
         }
 
         /* TỐI ƯU CỠ CHỮ THÔNG MINH - TỰ ĐỘNG CANH GIỮA THEO CHIỀU CAO (KHÔNG DÙNG PADDING DỌC) */
@@ -234,13 +240,23 @@
             padding: 0 15px;
             /* ÉP PADDING BẰNG 0 ĐỂ DÒNG CO DÃN TỐI ĐA */
             color: var(--tv-td-txt);
-            border-bottom: 2px solid var(--tv-td-border);
             font-weight: 800;
             text-align: center;
+            text-shadow: 0 0 12px rgba(212, 175, 55, 0.3), 1px 2px 2px rgba(0, 0, 0, 0.6);
         }
 
-        body.tv-mode td:not(:last-child) {
-            border-right: 2px solid var(--tv-td-border);
+        /* 2 tone đỏ rượu vang xen kẽ giữa các dòng; trong cùng một dòng, nền đồng nhất giữa các cột */
+        body.tv-mode tbody tr.row-a {
+            background-color: var(--tv-row-a);
+        }
+
+        body.tv-mode tbody tr.row-b {
+            background-color: var(--tv-row-b);
+        }
+
+        /* Ngăn cách giữa các dòng sản phẩm + mép dưới của bảng: đường kẻ nhỏ màu vàng */
+        body.tv-mode tbody td {
+            border-bottom: 1px solid var(--tv-td-border);
         }
 
         body.tv-mode .gold-type {
@@ -252,12 +268,10 @@
             padding-left: 35px;
         }
 
-        body.tv-mode .price-buy {
-            color: #2f9e44 !important;
-        }
-
+        /* Giá mua/bán dùng chung màu vàng ánh kim (xanh/đỏ cũ không đọc được trên nền đỏ rượu vang) */
+        body.tv-mode .price-buy,
         body.tv-mode .price-sell {
-            color: #e03131 !important;
+            color: var(--tv-td-txt) !important;
         }
 
         /* BỐ CỤC CHUẨN TỶ LỆ 50 - 25 - 25 */
@@ -274,52 +288,6 @@
         body.tv-mode table th:nth-child(3),
         body.tv-mode table td:nth-child(3) {
             width: 25% !important;
-        }
-
-        /* FOOTER CHUYỂN SANG DẠNG CHÈN KHỐI TĨNH (Tránh tuyệt đối việc đè lên bảng chữ) */
-        body.tv-mode .tv-footer-container {
-            flex-shrink: 0;
-            /* Gắn cứng xuống đáy màn hình */
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            width: 100%;
-            background-color: var(--tv-mar-bg);
-            border-top: 3px solid var(--tv-mar-border);
-            padding: 16px 0;
-        }
-
-        body.tv-mode .tv-static-text {
-            color: var(--tv-mar-txt);
-            font-size: 28px;
-            font-weight: bold;
-            letter-spacing: 1px;
-            text-align: center;
-            width: 100%;
-        }
-
-        body.tv-mode .tv-moving-text {
-            display: inline-block;
-            white-space: nowrap;
-            color: var(--tv-mar-txt);
-            font-size: 28px;
-            font-weight: bold;
-            letter-spacing: 2px;
-            padding-left: 100%;
-            animation: marqueeScroll var(--tv-marquee-duration) linear infinite;
-        }
-
-        body.tv-mode .tv-moving-text.static-mode {
-            padding-left: 0;
-            animation: none;
-            text-align: center;
-            width: 100%;
-            display: block;
-        }
-
-        @keyframes marqueeScroll {
-            0%   { transform: translateX(0); }
-            100% { transform: translateX(-100%); }
         }
 
         body.tv-mode tr.hide-tv {
@@ -343,16 +311,12 @@
         <div class="tv-address-sub" id="tv-live-address">Đang tải địa chỉ...</div>
 
         <div class="tv-right-panel">
-            <div class="tv-fixed-hotline" id="tv-live-hotline">HOTLINE</div>
             <div class="tv-clock" id="tv-clock-realtime">00:00:00</div>
         </div>
     </header>
 
     <div class="main-container">
         <div class="tab-content" id="tab-price">
-            <div class="card-header">
-                BẢNG GIÁ VÀNG TRỰC TUYẾN
-            </div>
             <div class="time-bar" id="live-time">Đang kết nối máy chủ đám mây...</div>
 
             <!-- THẺ BỌC BẢNG GIÚP BẢNG TỰ ĐỘNG CHIA ĐỀU CHIỀU CAO -->
@@ -374,10 +338,6 @@
         </div>
     </div>
 
-    <!-- FOOTER ĐÃ ĐƯỢC CHUYỂN THÀNH KHỐI CỐ ĐỊNH PHÍA DƯỚI -->
-    <div class="tv-footer-container">
-        <div class="tv-moving-text" id="tv-live-marquee">Đang tải thông báo...</div>
-    </div>
 
     <script>
         function startTV() {
@@ -456,9 +416,11 @@
             const tbody = document.getElementById('web-table-body');
             tbody.innerHTML = '';
 
+            let visibleIdx = 0;
             list.forEach(item => {
                 let rowClass = "";
                 if (item.showTv === false) rowClass += " hide-tv";
+                else rowClass += (visibleIdx++ % 2 === 0) ? " row-a" : " row-b";
 
                 tbody.innerHTML += `<tr class="${escapeHTML(rowClass)}">
                 <td class="gold-type">${escapeHTML(item.name)}</td>
@@ -473,24 +435,12 @@
 
             document.getElementById('tv-live-brand').innerText = serverData.tv_txt_brand || "Vàng Kim Bảo";
             document.getElementById('tv-live-address').innerText = serverData.tv_txt_address || "Số 259 Nguyễn Tất Thành, xã Nà Hang, tỉnh Tuyên Quang";
-            document.getElementById('tv-live-hotline').innerText = serverData.tv_txt_hotline || "HOTLINE TRỢ GIÁ: 0989.865.333";
-
-            const marqueeTxt = serverData.tv_txt_marquee || "VÀNG BẠC KIM BẢO — GIỮ TÍN NHIỆM HƠN GIỮ VÀNG ——— HOTLINE TRỢ GIÁ: 0989.865.333";
-            const marqueeEl = document.getElementById('tv-live-marquee');
-            marqueeEl.innerText = marqueeTxt;
-            if (serverData.tv_marquee_static) {
-                marqueeEl.classList.add('static-mode');
-            } else {
-                marqueeEl.classList.remove('static-mode');
-            }
-            if (serverData.tv_marquee_speed) {
-                document.documentElement.style.setProperty('--tv-marquee-duration', serverData.tv_marquee_speed);
-            }
 
             fitTableRows();
 
             const root = document.documentElement;
-            if (serverData.colors) {
+            // Bỏ qua bộ màu cũ (bảng trắng, có 'card-bg') để TV luôn giữ bảng màu Đỏ rượu vang – Vàng ánh kim
+            if (serverData.colors && serverData.colors['card-bg'] === undefined) {
                 for (const [key, val] of Object.entries(serverData.colors)) {
                     if (val) root.style.setProperty(`--tv-${key}`, val);
                 }
