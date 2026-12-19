@@ -188,7 +188,7 @@
             font-size: 18px;
             padding: 8px;
             text-align: center;
-            background-color: var(--bordeaux-dark);
+            background-color: var(--tv-bg-main);
             color: #e8c766;
             font-style: italic;
             font-weight: 600;
@@ -292,6 +292,126 @@
 
         body.tv-mode tr.hide-tv {
             display: none !important;
+        }
+
+        /* ===================== HIỆU ỨNG TRANG TRÍ THEO MÙA ===================== */
+        /* Lớp tuyết rơi phủ toàn màn hình — không chặn thao tác, nằm dưới màn hình "Nhấp để bật" */
+        #fx-snow {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 50;
+        }
+
+        #fx-snow .flake {
+            position: absolute;
+            top: -30px;
+            border-radius: 50%;
+            background: #ffffff;
+            box-shadow: 0 0 6px rgba(255, 255, 255, 0.8);
+            will-change: transform;
+            animation-name: snowfallA;
+            animation-timing-function: linear;
+            animation-iteration-count: infinite;
+        }
+
+        #fx-snow .flake.sway-b {
+            animation-name: snowfallB;
+        }
+
+        #fx-snow .flake.crystal {
+            background: none;
+            box-shadow: none;
+            border-radius: 0;
+            filter: drop-shadow(0 0 3px rgba(255, 255, 255, 0.9));
+        }
+
+        #fx-snow .flake.crystal svg {
+            display: block;
+            width: 100%;
+            height: 100%;
+        }
+
+        @keyframes snowfallA {
+            0%   { transform: translate(0, 0) rotate(0deg); }
+            50%  { transform: translate(35px, 55vh) rotate(180deg); }
+            100% { transform: translate(0, 110vh) rotate(360deg); }
+        }
+
+        @keyframes snowfallB {
+            0%   { transform: translate(0, 0) rotate(0deg); }
+            50%  { transform: translate(-35px, 55vh) rotate(-180deg); }
+            100% { transform: translate(0, 110vh) rotate(-360deg); }
+        }
+
+        /* Dây đèn Noel chạy ngang mép trên màn hình */
+        #fx-lights {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 26px;
+            pointer-events: none;
+            z-index: 51;
+            display: flex;
+            justify-content: space-around;
+            border-top: 3px solid #1d4d2b;
+        }
+
+        #fx-lights .bulb {
+            width: 11px;
+            height: 17px;
+            margin-top: 3px;
+            border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+            position: relative;
+            animation: bulbBlink 1.6s ease-in-out infinite;
+        }
+
+        #fx-lights .bulb::before {
+            content: '';
+            position: absolute;
+            top: -5px;
+            left: 2px;
+            width: 7px;
+            height: 6px;
+            background: #3b3b3b;
+            border-radius: 2px;
+        }
+
+        @keyframes bulbBlink {
+            0%, 100% { opacity: 1; filter: brightness(1.25); }
+            50%      { opacity: 0.35; filter: brightness(0.7); }
+        }
+
+        /* Cây thông & hộp quà hai bên tên thương hiệu (nằm trong lề trống 240px của header) */
+        .fx-decor {
+            position: absolute;
+            bottom: 0;
+            display: flex;
+            align-items: flex-end;
+            gap: 6px;
+            pointer-events: none;
+        }
+
+        .fx-decor.left {
+            left: 30px;
+        }
+
+        .fx-decor.right {
+            right: 40px;
+        }
+
+        .fx-decor svg {
+            display: block;
+            filter: drop-shadow(2px 4px 4px rgba(0, 0, 0, 0.5));
+        }
+
+        .fx-decor .ornament {
+            animation: bulbBlink 2.2s ease-in-out infinite;
         }
     </style>
 
@@ -407,6 +527,105 @@
             { name: "Vàng Công Nghệ Ý 18K", buy: "5,800,000", sell: "6,050,000" }
         ];
 
+        /* ===================== HIỆU ỨNG TRANG TRÍ THEO MÙA ===================== */
+        // Hình vẽ SVG tự vẽ (không phụ thuộc emoji/font trên TV)
+        const SVG_SNOWFLAKE = '<svg viewBox="0 0 40 40" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round">' +
+            [0, 60, 120, 180, 240, 300].map(a =>
+                `<g transform="rotate(${a} 20 20)"><line x1="20" y1="20" x2="20" y2="3"/><line x1="20" y1="9" x2="15" y2="5"/><line x1="20" y1="9" x2="25" y2="5"/></g>`
+            ).join('') + '</svg>';
+
+        function treeSVG(h) {
+            return `<svg width="${h * 0.8}" height="${h}" viewBox="0 0 100 125">
+                <rect x="42" y="106" width="16" height="18" rx="2" fill="#6b3e1f"/>
+                <polygon points="50,55 4,108 96,108" fill="#14632f"/>
+                <polygon points="50,30 13,80 87,80" fill="#1b7a3a"/>
+                <polygon points="50,10 22,50 78,50" fill="#229146"/>
+                <path d="M30 44 Q50 54 70 42 M22 72 Q50 86 80 70 M14 100 Q50 116 88 98" stroke="#f5d76e" stroke-width="2.5" fill="none"/>
+                <circle class="ornament" cx="38" cy="47" r="4.5" fill="#e63946"/>
+                <circle class="ornament" cx="63" cy="44" r="4.5" fill="#3a86ff" style="animation-delay:.6s"/>
+                <circle class="ornament" cx="30" cy="76" r="5" fill="#f5d76e" style="animation-delay:1.1s"/>
+                <circle class="ornament" cx="58" cy="79" r="5" fill="#e63946" style="animation-delay:.3s"/>
+                <circle class="ornament" cx="76" cy="72" r="4.5" fill="#ffffff" style="animation-delay:1.5s"/>
+                <circle class="ornament" cx="22" cy="104" r="5" fill="#3a86ff" style="animation-delay:.9s"/>
+                <circle class="ornament" cx="48" cy="108" r="5.5" fill="#f5d76e" style="animation-delay:.2s"/>
+                <circle class="ornament" cx="78" cy="102" r="5" fill="#e63946" style="animation-delay:1.3s"/>
+                <polygon points="50,0 54,9 64,9 56,15 59,25 50,19 41,25 44,15 36,9 46,9" fill="#ffd700" stroke="#fff3c4" stroke-width="1"/>
+            </svg>`;
+        }
+
+        function giftSVG(size, box, ribbon) {
+            return `<svg width="${size}" height="${size}" viewBox="0 0 60 60">
+                <rect x="6" y="24" width="48" height="34" rx="2" fill="${box}"/>
+                <rect x="3" y="16" width="54" height="10" rx="2" fill="${box}" style="filter:brightness(1.15)"/>
+                <rect x="26" y="16" width="8" height="42" fill="${ribbon}"/>
+                <rect x="3" y="19" width="54" height="4" fill="${ribbon}" opacity="0.85"/>
+                <ellipse cx="22" cy="12" rx="9" ry="5" fill="none" stroke="${ribbon}" stroke-width="4" transform="rotate(-20 22 12)"/>
+                <ellipse cx="38" cy="12" rx="9" ry="5" fill="none" stroke="${ribbon}" stroke-width="4" transform="rotate(20 38 12)"/>
+                <circle cx="30" cy="15" r="3.5" fill="${ribbon}"/>
+            </svg>`;
+        }
+
+        function clearEffects() {
+            document.querySelectorAll('#fx-snow, #fx-lights, .fx-decor').forEach(el => el.remove());
+        }
+
+        function buildChristmas() {
+            // Tuyết rơi: chấm tuyết tròn + bông tuyết tinh thể
+            const snow = document.createElement('div');
+            snow.id = 'fx-snow';
+            for (let i = 0; i < 55; i++) {
+                const f = document.createElement('div');
+                const crystal = i % 4 === 0;
+                const size = crystal ? 14 + Math.random() * 12 : 3 + Math.random() * 6;
+                const dur = 9 + Math.random() * 12;
+                f.className = 'flake' + (crystal ? ' crystal' : '') + (i % 2 ? ' sway-b' : '');
+                f.style.left = (Math.random() * 100) + 'vw';
+                f.style.width = size + 'px';
+                f.style.height = size + 'px';
+                f.style.opacity = (0.45 + Math.random() * 0.45).toFixed(2);
+                f.style.animationDuration = dur + 's';
+                f.style.animationDelay = (-Math.random() * dur) + 's';
+                if (crystal) f.innerHTML = SVG_SNOWFLAKE;
+                snow.appendChild(f);
+            }
+            document.body.appendChild(snow);
+
+            // Dây đèn nhấp nháy
+            const lights = document.createElement('div');
+            lights.id = 'fx-lights';
+            const colors = ['#ff3b3b', '#ffd700', '#2ecc71', '#3a86ff', '#ff8c00'];
+            const count = Math.max(12, Math.round(window.innerWidth / 55));
+            for (let i = 0; i < count; i++) {
+                const b = document.createElement('div');
+                b.className = 'bulb';
+                const c = colors[i % colors.length];
+                b.style.background = c;
+                b.style.boxShadow = `0 0 10px 2px ${c}`;
+                b.style.animationDelay = ((i % 3) * 0.5) + 's';
+                lights.appendChild(b);
+            }
+            document.body.appendChild(lights);
+
+            // Cây thông + quà trong lề trống hai bên header
+            const header = document.querySelector('header');
+            const left = document.createElement('div');
+            left.className = 'fx-decor left';
+            left.innerHTML = treeSVG(118) + giftSVG(56, '#c1121f', '#f5d76e') + giftSVG(42, '#1b7a3a', '#ffffff');
+            const right = document.createElement('div');
+            right.className = 'fx-decor right';
+            right.innerHTML = giftSVG(44, '#f5d76e', '#c1121f') + giftSVG(58, '#3a86ff', '#ffffff') + treeSVG(70);
+            header.appendChild(left);
+            header.appendChild(right);
+        }
+
+        let currentEffect = null;
+        function applyEffect(name) {
+            if (name === currentEffect) return;
+            currentEffect = name;
+            clearEffects();
+            if (name === 'christmas') buildChristmas();
+        }
+
         db.ref('kimbao_sync_data').on('value', (snapshot) => {
             const serverData = snapshot.val();
 
@@ -432,6 +651,8 @@
             document.getElementById('live-time').innerText = "Dữ liệu máy chủ cập nhật lúc: " + (localTime ? localTime : "Mặc định hệ thống");
 
             if (!serverData) return;
+
+            applyEffect(serverData.tv_effect || 'none');
 
             document.getElementById('tv-live-brand').innerText = serverData.tv_txt_brand || "Vàng Kim Bảo";
             document.getElementById('tv-live-address').innerText = serverData.tv_txt_address || "Số 259 Nguyễn Tất Thành, xã Nà Hang, tỉnh Tuyên Quang";
