@@ -465,6 +465,117 @@
             background: #4a0911;
         }
 
+        .color-item select {
+            max-width: 60%;
+            padding: 6px;
+        }
+
+        /* PHONG CÁCH BẢNG GIÁ */
+        .style-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .style-card {
+            border: 2px solid #eee;
+            border-radius: 8px;
+            overflow: hidden;
+            background: #fff;
+        }
+
+        .style-card.active {
+            border-color: #d4af37;
+            box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.3);
+        }
+
+        .style-preview {
+            padding: 10px 10px 8px;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        .style-preview .pv-brand {
+            font-size: 15px;
+            margin-bottom: 6px;
+        }
+
+        .style-preview .pv-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            padding: 4px 8px;
+        }
+
+        .style-info {
+            padding: 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .style-name {
+            font-weight: bold;
+            color: #333;
+        }
+
+        .style-badges span {
+            display: inline-block;
+            font-size: 11px;
+            padding: 2px 6px;
+            border-radius: 10px;
+            background: #f1f3f5;
+            color: #555;
+            margin-right: 4px;
+        }
+
+        .style-badges .badge-active {
+            background: #d4af37;
+            color: #4a0911;
+        }
+
+        .style-actions {
+            display: flex;
+            gap: 6px;
+        }
+
+        .style-actions button {
+            flex: 1;
+            padding: 7px;
+            border: none;
+            border-radius: 5px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .style-actions .btn-apply {
+            background: #6b0f1a;
+            color: #d4af37;
+        }
+
+        .style-actions .btn-del {
+            flex: 0 0 auto;
+            background: #f1f3f5;
+            color: #c92a2a;
+        }
+
+        .style-save-row {
+            display: flex;
+            gap: 10px;
+            margin-top: 18px;
+            flex-wrap: wrap;
+        }
+
+        .style-save-row input {
+            flex: 1;
+            min-width: 220px;
+        }
+
+        .style-save-row .btn-reset-colors {
+            margin-top: 0;
+        }
+
         /* BIỂU ĐỒ */
         .chart-filters {
             display: flex;
@@ -764,7 +875,31 @@
                 <div class="color-item"><label>Đường kẻ dọc mờ (giữa các cột)</label> <input type="color" id="clr-col-border" value="#7c3022"></div>
             </div>
 
-            <button type="button" class="btn-reset-colors" onclick="resetTvColors()">↺ Khôi phục bảng màu Đỏ rượu vang – Vàng ánh kim</button>
+            <div class="color-group-title">Trang trí theo mùa</div>
+            <div class="color-grid">
+                <div class="color-item"><label>Hiệu ứng trang trí</label>
+                    <select id="tv-effect" onchange="renderStyles()">
+                        <option value="none">Không trang trí</option>
+                        <option value="christmas">🎄 Giáng sinh (tuyết rơi, cây thông, quà, dây đèn)</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <!-- PANEL 5: Phong cách -->
+        <div class="panel-card">
+            <h3>5. Phong cách bảng giá TV (chọn nhanh)</h3>
+            <div class="color-note">
+                Bấm <b>Áp dụng</b> để đổi ngay màu sắc & trang trí trên TV (không ảnh hưởng giá vàng).
+                Muốn tạo phong cách mới: chỉnh màu ở mục 4, chọn trang trí, đặt tên rồi bấm <b>Lưu phong cách</b>.
+            </div>
+
+            <div class="style-grid" id="style-list"></div>
+
+            <div class="style-save-row">
+                <input type="text" id="new-style-name" maxlength="40" placeholder="Tên phong cách mới (VD: Tết Nguyên Đán)">
+                <button type="button" class="btn-reset-colors" onclick="saveNewStyle()">💾 Lưu màu & trang trí hiện tại thành phong cách</button>
+            </div>
         </div>
 
         <div style="position:sticky;bottom:20px;z-index:999;">
@@ -1064,10 +1199,151 @@
             note.classList.add('warn');
         }
 
-        function resetTvColors() {
-            TV_COLOR_KEYS.forEach(k => { document.getElementById('clr-' + k).value = TV_DEFAULT_COLORS[k]; });
-            showColorNote('Đã đặt lại bảng màu Đỏ rượu vang – Vàng ánh kim. Bấm <b>CẬP NHẬT & ĐỒNG BỘ</b> để áp dụng lên TV.');
+        /* ===================== PHONG CÁCH BẢNG GIÁ ===================== */
+        // Phong cách có sẵn (không xoá được)
+        const BUILTIN_STYLES = [
+            { name: 'Đỏ rượu vang – Vàng ánh kim', effect: 'none', colors: { ...TV_DEFAULT_COLORS } },
+            {
+                name: 'Giáng sinh – Noel', effect: 'christmas', colors: {
+                    'bg-main': '#0b3b2a',
+                    'brand-txt': '#f5d76e',
+                    'addr-txt': '#f3e9c6',
+                    'th-bg': '#8b1420',
+                    'th-txt': '#fff1c1',
+                    'row-a': '#0f4733',
+                    'row-b': '#135a40',
+                    'td-txt': '#f5d76e',
+                    'td-border': '#c9a640',
+                    'col-border': '#2e6b4f'
+                }
+            }
+        ];
+        const EFFECT_LABELS = { none: 'Không trang trí', christmas: '🎄 Giáng sinh' };
+
+        // Phong cách người dùng tự lưu — lưu trên Firebase tại kimbao_sync_data/tv_styles
+        let customStyles = [];
+
+        function escHTML(str) {
+            const div = document.createElement('div');
+            div.appendChild(document.createTextNode(String(str == null ? '' : str)));
+            return div.innerHTML;
         }
+
+        function getPickerColors() {
+            const c = {};
+            TV_COLOR_KEYS.forEach(k => { c[k] = document.getElementById('clr-' + k).value.toLowerCase(); });
+            return c;
+        }
+
+        function getPickerEffect() {
+            return document.getElementById('tv-effect').value;
+        }
+
+        function setPickers(style) {
+            TV_COLOR_KEYS.forEach(k => {
+                const v = (style.colors && style.colors[k]) || TV_DEFAULT_COLORS[k];
+                document.getElementById('clr-' + k).value = v;
+            });
+            document.getElementById('tv-effect').value = style.effect || 'none';
+        }
+
+        function styleMatchesPickers(style) {
+            const cur = getPickerColors();
+            if ((style.effect || 'none') !== getPickerEffect()) return false;
+            return TV_COLOR_KEYS.every(k => ((style.colors && style.colors[k]) || TV_DEFAULT_COLORS[k]).toLowerCase() === cur[k]);
+        }
+
+        function allStyles() {
+            return BUILTIN_STYLES.map(s => ({ ...s, builtin: true }))
+                .concat(customStyles.map((s, i) => ({ ...s, builtin: false, idx: i })));
+        }
+
+        function renderStyles() {
+            const list = document.getElementById('style-list');
+            if (!list) return;
+            const styles = allStyles();
+            list.innerHTML = styles.map((s, i) => {
+                const c = { ...TV_DEFAULT_COLORS, ...(s.colors || {}) };
+                const active = styleMatchesPickers(s);
+                return `<div class="style-card${active ? ' active' : ''}">
+                    <div class="style-preview" style="background:${escHTML(c['bg-main'])};">
+                        <div class="pv-brand" style="color:${escHTML(c['brand-txt'])};">${s.effect === 'christmas' ? '🎄 ' : ''}VÀNG KIM BẢO${s.effect === 'christmas' ? ' 🎁' : ''}</div>
+                        <div class="pv-row" style="background:${escHTML(c['th-bg'])};color:${escHTML(c['th-txt'])};border-top:1px solid ${escHTML(c['td-border'])};border-bottom:1px solid ${escHTML(c['td-border'])};"><span>SẢN PHẨM</span><span>MUA</span><span>BÁN</span></div>
+                        <div class="pv-row" style="background:${escHTML(c['row-a'])};color:${escHTML(c['td-txt'])};border-bottom:1px solid ${escHTML(c['td-border'])};"><span>Nhẫn 9999</span><span>7,850</span><span>8,020</span></div>
+                        <div class="pv-row" style="background:${escHTML(c['row-b'])};color:${escHTML(c['td-txt'])};border-bottom:1px solid ${escHTML(c['td-border'])};"><span>Vàng 24K</span><span>7,700</span><span>7,950</span></div>
+                    </div>
+                    <div class="style-info">
+                        <div class="style-name">${escHTML(s.name)}</div>
+                        <div class="style-badges">
+                            <span>${s.builtin ? 'Có sẵn' : 'Tự tạo'}</span>
+                            <span>${escHTML(EFFECT_LABELS[s.effect] || EFFECT_LABELS.none)}</span>
+                            ${active ? '<span class="badge-active">✔ Đang chọn</span>' : ''}
+                        </div>
+                        <div class="style-actions">
+                            <button type="button" class="btn-apply" onclick="applyStyle(${i})">Áp dụng lên TV</button>
+                            ${s.builtin ? '' : `<button type="button" class="btn-del" onclick="deleteStyle(${s.idx})" title="Xoá phong cách">🗑</button>`}
+                        </div>
+                    </div>
+                </div>`;
+            }).join('');
+        }
+
+        // Áp dụng ngay lên TV: chỉ cập nhật màu & trang trí, không đụng tới giá vàng
+        function applyStyle(i) {
+            const s = allStyles()[i];
+            if (!s) return;
+            setPickers(s);
+            const colors = getPickerColors();
+            db.ref('kimbao_sync_data').update({ colors: colors, tv_effect: s.effect || 'none' })
+                .then(() => {
+                    renderStyles();
+                    alert(`✅ Đã áp dụng phong cách "${s.name}" lên màn hình TV.`);
+                })
+                .catch(err => alert('❌ Lỗi áp dụng phong cách: ' + err.message));
+        }
+
+        function saveStylesToServer() {
+            return db.ref('kimbao_sync_data/tv_styles').set(customStyles);
+        }
+
+        function saveNewStyle() {
+            const input = document.getElementById('new-style-name');
+            const name = input.value.trim();
+            if (!name) { alert('Vui lòng đặt tên cho phong cách mới.'); input.focus(); return; }
+            if (BUILTIN_STYLES.some(s => s.name.toLowerCase() === name.toLowerCase())) {
+                alert('Tên này trùng với phong cách có sẵn. Vui lòng chọn tên khác.');
+                return;
+            }
+            const newStyle = { name: name, effect: getPickerEffect(), colors: getPickerColors() };
+            const existing = customStyles.findIndex(s => s.name.toLowerCase() === name.toLowerCase());
+            if (existing >= 0) {
+                if (!confirm(`Phong cách "${customStyles[existing].name}" đã tồn tại. Ghi đè bằng màu & trang trí hiện tại?`)) return;
+                customStyles[existing] = newStyle;
+            } else {
+                customStyles.push(newStyle);
+            }
+            saveStylesToServer()
+                .then(() => {
+                    input.value = '';
+                    renderStyles();
+                    alert(`💾 Đã lưu phong cách "${name}". Bấm "Áp dụng lên TV" khi muốn dùng.`);
+                })
+                .catch(err => alert('❌ Lỗi lưu phong cách: ' + err.message));
+        }
+
+        function deleteStyle(idx) {
+            const s = customStyles[idx];
+            if (!s || !confirm(`Xoá phong cách "${s.name}"?\n(TV đang hiển thị sẽ không bị thay đổi)`)) return;
+            customStyles.splice(idx, 1);
+            saveStylesToServer()
+                .then(renderStyles)
+                .catch(err => alert('❌ Lỗi xoá phong cách: ' + err.message));
+        }
+
+        // Cập nhật nhãn "Đang chọn" khi chỉnh tay ô màu
+        document.addEventListener('input', e => {
+            if (e.target && e.target.id && e.target.id.indexOf('clr-') === 0) renderStyles();
+        });
 
         /* ===================== LƯU & ĐỒNG BỘ ===================== */
         function saveAndSync() {
@@ -1136,7 +1412,9 @@
                 web_txt_negotiable: document.getElementById('web-negotiable').value,
                 web_negotiable_size: parseInt(document.getElementById('web-negotiable-size').value) || 20,
                 web_negotiable_visible: document.getElementById('web-negotiable-visible').checked,
-                colors: colorsObj
+                colors: colorsObj,
+                tv_effect: getPickerEffect(),
+                tv_styles: customStyles
             };
 
             db.ref('kimbao_sync_data').set(syncPayload, error => {
@@ -1182,7 +1460,11 @@
                     addNewProductRow(item.name, item.buy, item.sell, sWeb, sTv);
                 });
 
-                if (!serverData) return;
+                if (!serverData) { renderStyles(); return; }
+
+                const st = serverData.tv_styles;
+                customStyles = Array.isArray(st) ? st.filter(Boolean) : (st ? Object.values(st) : []);
+                document.getElementById('tv-effect').value = serverData.tv_effect || 'none';
 
                 if (serverData.tv_txt_brand) document.getElementById('tv-brand').value = serverData.tv_txt_brand;
                 if (serverData.tv_txt_address) document.getElementById('tv-address').value = serverData.tv_txt_address;
@@ -1208,6 +1490,7 @@
                         }
                     }
                 }
+                renderStyles();
             }).catch(() => {
                 defaultProducts.forEach(p => addNewProductRow(p.name, p.buy, p.sell, p.showWeb, p.showTv));
             });
