@@ -570,6 +570,59 @@
             color: #c92a2a;
         }
 
+        /* POPUP THÔNG BÁO WEB */
+        .popup-form textarea {
+            width: 100%;
+            box-sizing: border-box;
+            min-height: 110px;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 15px;
+            font-family: inherit;
+            resize: vertical;
+        }
+
+        .popup-toggle {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin: 14px 0 15px;
+        }
+
+        .popup-toggle label.switch {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            text-transform: none;
+            color: #333;
+            margin: 0;
+        }
+
+        .popup-toggle input[type="checkbox"] {
+            width: 22px;
+            height: 22px;
+            cursor: pointer;
+        }
+
+        .popup-status {
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 700;
+            background: #eee;
+            color: #666;
+        }
+
+        .popup-status.on {
+            background: #e6f7ea;
+            color: #2f9e44;
+        }
+
         .style-save-row {
             display: flex;
             gap: 10px;
@@ -938,6 +991,50 @@
             <div class="style-save-row">
                 <input type="text" id="web-new-style-name" maxlength="40" placeholder="Tên phong cách web mới (VD: Tết Nguyên Đán)">
                 <button type="button" class="btn-reset-colors" onclick="saveNewStyle('web')">💾 Lưu màu & trang trí hiện tại thành phong cách</button>
+            </div>
+        </div>
+
+        <!-- PANEL 7: Popup thông báo trên trang web -->
+        <div class="panel-card popup-form">
+            <h3>7. Popup thông báo trên trang web (index)</h3>
+            <div class="color-note">
+                Popup hiện giữa màn hình khi khách mở trang web. Mỗi khách thấy 1 lần mỗi lượt truy cập (đóng rồi sẽ không hiện lại cho tới lần mở web sau),
+                trừ khi chọn <b>"Mỗi lần tải trang"</b>. Khi bạn sửa nội dung, khách sẽ thấy lại popup mới. Bấm <b>Lưu popup</b> để áp dụng ngay.
+            </div>
+
+            <div class="popup-toggle">
+                <label class="switch"><input type="checkbox" id="popup-enabled"> Bật popup trên trang web</label>
+                <span class="popup-status" id="popup-status">Đang TẮT</span>
+            </div>
+
+            <div class="row">
+                <div class="col">
+                    <label>Tiêu đề popup</label>
+                    <input type="text" id="popup-title" maxlength="80" placeholder="VD: 🎄 Thông báo lịch nghỉ Tết">
+                </div>
+                <div class="col">
+                    <label>Chữ trên nút đóng</label>
+                    <input type="text" id="popup-btn" maxlength="30" placeholder="Đã hiểu">
+                </div>
+            </div>
+            <div class="row">
+                <div class="col">
+                    <label>Nội dung (xuống dòng bằng phím Enter)</label>
+                    <textarea id="popup-content" maxlength="1500" placeholder="Nhập nội dung thông báo cho khách hàng..."></textarea>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col">
+                    <label>Tần suất hiển thị</label>
+                    <select id="popup-mode">
+                        <option value="session">Mỗi lượt truy cập 1 lần (khuyên dùng)</option>
+                        <option value="always">Mỗi lần tải trang</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="style-save-row">
+                <button type="button" class="btn-reset-colors" onclick="savePopup()">💾 Lưu popup (áp dụng ngay lên web)</button>
             </div>
         </div>
 
@@ -1475,6 +1572,49 @@
             else if (id.indexOf('wclr-') === 0) renderStyles('web');
         });
 
+        /* ===================== POPUP THÔNG BÁO WEB ===================== */
+        let lastSavedPopup = null;
+
+        function getPopupForm() {
+            return {
+                enabled: document.getElementById('popup-enabled').checked,
+                title: document.getElementById('popup-title').value.trim(),
+                content: document.getElementById('popup-content').value.trim(),
+                btn: document.getElementById('popup-btn').value.trim(),
+                mode: document.getElementById('popup-mode').value === 'always' ? 'always' : 'session'
+            };
+        }
+
+        function setPopupForm(p) {
+            p = p || {};
+            document.getElementById('popup-enabled').checked = p.enabled === true;
+            document.getElementById('popup-title').value = p.title || '';
+            document.getElementById('popup-content').value = p.content || '';
+            document.getElementById('popup-btn').value = p.btn || '';
+            document.getElementById('popup-mode').value = p.mode === 'always' ? 'always' : 'session';
+            updatePopupStatus(p.enabled === true);
+        }
+
+        function updatePopupStatus(isOn) {
+            const el = document.getElementById('popup-status');
+            el.textContent = isOn ? 'Đang BẬT trên web' : 'Đang TẮT';
+            el.classList.toggle('on', isOn);
+        }
+
+        function savePopup() {
+            const p = getPopupForm();
+            if (p.enabled && !p.title && !p.content) {
+                alert('⚠️ Vui lòng nhập tiêu đề hoặc nội dung trước khi bật popup.');
+                return;
+            }
+            db.ref('kimbao_sync_data/web_popup').set(p, error => {
+                if (error) { alert('❌ Lỗi lưu popup: ' + error.message); return; }
+                lastSavedPopup = p;
+                updatePopupStatus(p.enabled);
+                alert(p.enabled ? '✅ Đã BẬT popup trên trang web.' : '✅ Đã lưu và TẮT popup trên trang web.');
+            });
+        }
+
         /* ===================== LƯU & ĐỒNG BỘ ===================== */
         function saveAndSync() {
             let goldData = [];
@@ -1534,6 +1674,9 @@
             const colorsObj = {};
             TV_COLOR_KEYS.forEach(k => { colorsObj[k] = document.getElementById('clr-' + k).value; });
 
+            // Popup giữ nguyên trạng thái đã lưu (chỉ đổi khi bấm "Lưu popup" ở mục 7)
+            const savedPopup = lastSavedPopup || null;
+
             const syncPayload = {
                 vbtb_cloned_data: goldData,
                 vbtb_cloned_time: timeStr,
@@ -1547,7 +1690,8 @@
                 tv_styles: STYLE_TARGETS.tv.custom,
                 web_colors: getPickerColors('web'),
                 web_effect: getPickerEffect('web'),
-                web_styles: STYLE_TARGETS.web.custom
+                web_styles: STYLE_TARGETS.web.custom,
+                web_popup: savedPopup
             };
 
             db.ref('kimbao_sync_data').set(syncPayload, error => {
@@ -1594,6 +1738,9 @@
                 });
 
                 if (!serverData) { renderStyles(); return; }
+
+                lastSavedPopup = serverData.web_popup || null;
+                setPopupForm(serverData.web_popup);
 
                 STYLE_TARGETS.tv.custom = toStyleArray(serverData.tv_styles);
                 STYLE_TARGETS.web.custom = toStyleArray(serverData.web_styles);
