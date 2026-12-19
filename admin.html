@@ -13,9 +13,18 @@
             --bg-light: #f8f9fa;
         }
 
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: system-ui, -apple-system, sans-serif;
+        }
 
-        body { background-color: var(--bg-light); color: #333; padding: 30px 15px; }
+        body {
+            background-color: var(--bg-light);
+            color: #333;
+            padding: 30px 15px;
+        }
 
         /* MÀN HÌNH KHÓA */
         .lock-screen {
@@ -24,30 +33,65 @@
             background: #ffffff;
             padding: 40px 30px 30px;
             border-radius: 12px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
             border-top: 5px solid var(--bordeaux);
             text-align: center;
         }
 
-        .lock-screen h2 { color: var(--bordeaux-dark); margin-bottom: 10px; font-size: 22px; text-transform: uppercase; }
-        .lock-screen p { color: #666; font-size: 14px; margin-bottom: 25px; }
+        .lock-screen h2 {
+            color: var(--bordeaux-dark);
+            margin-bottom: 10px;
+            font-size: 22px;
+            text-transform: uppercase;
+        }
+
+        .lock-screen p {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 25px;
+        }
 
         .lock-screen input[type="password"] {
-            width: 100%; padding: 12px 15px; font-size: 16px;
-            border: 2px solid #ddd; border-radius: 6px; margin-bottom: 20px;
-            text-align: center; outline: none; transition: border 0.2s;
+            width: 100%;
+            padding: 12px 15px;
+            font-size: 16px;
+            border: 2px solid #ddd;
+            border-radius: 6px;
+            margin-bottom: 20px;
+            text-align: center;
+            outline: none;
+            transition: border 0.2s;
         }
-        .lock-screen input[type="password"]:focus { border-color: var(--bordeaux); }
+
+        .lock-screen input[type="password"]:focus {
+            border-color: var(--bordeaux);
+        }
 
         .lock-screen button {
-            background: var(--bordeaux); color: var(--gold); border: none;
-            width: 100%; padding: 12px; font-size: 16px; font-weight: bold;
-            border-radius: 6px; cursor: pointer; text-transform: uppercase;
+            background: var(--bordeaux);
+            color: var(--gold);
+            border: none;
+            width: 100%;
+            padding: 12px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 6px;
+            cursor: pointer;
+            text-transform: uppercase;
             transition: background 0.2s;
         }
-        .lock-screen button:hover { background: var(--bordeaux-dark); }
 
-        .error-msg { color: #dc3545; font-size: 13px; margin-top: 10px; display: none; font-weight: 600; }
+        .lock-screen button:hover {
+            background: var(--bordeaux-dark);
+        }
+
+        .error-msg {
+            color: #dc3545;
+            font-size: 13px;
+            margin-top: 10px;
+            display: none;
+            font-weight: 600;
+        }
 
         /* Hướng dẫn đăng nhập */
         .login-help {
@@ -68,8 +112,15 @@
             gap: 6px;
         }
 
-        .login-help summary::before { content: "▶"; font-size: 10px; transition: transform 0.2s; }
-        .login-help[open] summary::before { transform: rotate(90deg); }
+        .login-help summary::before {
+            content: "▶";
+            font-size: 10px;
+            transition: transform 0.2s;
+        }
+
+        .login-help[open] summary::before {
+            transform: rotate(90deg);
+        }
 
         .login-help-body {
             margin-top: 12px;
@@ -90,10 +141,17 @@
             color: var(--bordeaux-dark);
         }
 
-        .login-help-body a { color: var(--bordeaux); font-weight: 600; }
+        .login-help-body a {
+            color: var(--bordeaux);
+            font-weight: 600;
+        }
 
         /* NỘI DUNG QUẢN TRỊ */
-        .admin-content { display: none; max-width: 900px; margin: 0 auto; }
+        .admin-content {
+            display: none;
+            max-width: 900px;
+            margin: 0 auto;
+        }
 
         .admin-header {
             display: flex;
@@ -105,199 +163,449 @@
             color: #fff;
             margin-bottom: 30px;
             border-bottom: 3px solid var(--gold);
-            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
         }
 
-        .admin-header h1 { color: var(--gold); font-size: 24px; text-transform: uppercase; }
+        .admin-header h1 {
+            color: var(--gold);
+            font-size: 24px;
+            text-transform: uppercase;
+        }
 
         .logout-btn {
-            background: #6c757d; color: white; border: none;
-            padding: 8px 15px; border-radius: 5px; cursor: pointer; font-weight: bold;
+            background: #6c757d;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
         }
 
         .panel-card {
-            background: white; border-radius: 10px; padding: 25px;
-            margin-bottom: 30px; border: 1px solid #e1e8ed;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+            background: white;
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 30px;
+            border: 1px solid #e1e8ed;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
         }
 
         .panel-card h3 {
-            color: var(--bordeaux); margin-bottom: 20px;
-            border-left: 4px solid var(--gold); padding-left: 10px;
-            font-size: 18px; text-transform: uppercase; font-weight: 800;
+            color: var(--bordeaux);
+            margin-bottom: 20px;
+            border-left: 4px solid var(--gold);
+            padding-left: 10px;
+            font-size: 18px;
+            text-transform: uppercase;
+            font-weight: 800;
         }
 
-        .row { display: flex; gap: 15px; margin-bottom: 15px; flex-wrap: wrap; }
-        .col { flex: 1; min-width: 180px; display: flex; flex-direction: column; justify-content: center; }
+        .row {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+        }
+
+        .col {
+            flex: 1;
+            min-width: 180px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
 
         label {
-            font-size: 13px; font-weight: 700; color: #555;
-            margin-bottom: 6px; text-transform: uppercase;
+            font-size: 13px;
+            font-weight: 700;
+            color: #555;
+            margin-bottom: 6px;
+            text-transform: uppercase;
         }
 
-        input[type="text"], select {
-            padding: 10px; border: 1px solid #ccc;
-            border-radius: 5px; font-size: 15px; font-weight: 600;
+        input[type="text"],
+        select {
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 15px;
+            font-weight: 600;
         }
 
         /* GIAO DIỆN HÀNG SẢN PHẨM */
         .gold-row {
-            background: #fffcf5; padding: 15px; border-radius: 6px;
-            border: 1px solid #f3e9d2; margin-bottom: 15px; position: relative;
+            background: #fffcf5;
+            padding: 15px;
+            border-radius: 6px;
+            border: 1px solid #f3e9d2;
+            margin-bottom: 15px;
+            position: relative;
         }
 
         .gold-row-header {
-            display: flex; justify-content: space-between; align-items: center;
-            margin-bottom: 10px; border-bottom: 1px dashed #f3e9d2; padding-bottom: 5px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+            border-bottom: 1px dashed #f3e9d2;
+            padding-bottom: 5px;
         }
 
-        .gold-row-title { font-weight: bold; color: var(--bordeaux-dark); font-size: 14px; text-transform: uppercase; }
+        .gold-row-title {
+            font-weight: bold;
+            color: var(--bordeaux-dark);
+            font-size: 14px;
+            text-transform: uppercase;
+        }
 
         /* BOX ĐIỀU CHỈNH GIÁ */
         .price-input-group {
-            display: flex; align-items: stretch; border: 1px solid #ccc;
-            border-radius: 5px; overflow: hidden; background: #fff; height: 42px;
+            display: flex;
+            align-items: stretch;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            overflow: hidden;
+            background: #fff;
+            height: 42px;
         }
 
         .price-input-group input {
-            border: none; flex: 1; padding: 0 10px; min-width: 0;
-            outline: none; font-size: 15px; font-weight: 600;
+            border: none;
+            flex: 1;
+            padding: 0 10px;
+            min-width: 0;
+            outline: none;
+            font-size: 15px;
+            font-weight: 600;
         }
 
-        .price-input-group input:focus { background: #fdfaf0; }
+        .price-input-group input:focus {
+            background: #fdfaf0;
+        }
 
         .price-spinners {
-            display: flex; flex-direction: column; width: 34px;
-            background: #e9ecef; border-left: 1px solid #ccc;
+            display: flex;
+            flex-direction: column;
+            width: 34px;
+            background: #e9ecef;
+            border-left: 1px solid #ccc;
         }
 
         .price-spinners button {
-            flex: 1; border: none; background: transparent; cursor: pointer;
-            font-size: 12px; display: flex; align-items: center;
-            justify-content: center; padding: 0; color: #555;
+            flex: 1;
+            border: none;
+            background: transparent;
+            cursor: pointer;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0;
+            color: #555;
             /* touch-action none để giữ tay không cuộn trang */
             touch-action: none;
             user-select: none;
             -webkit-user-select: none;
         }
 
-        .price-spinners button:hover { background: #d4af37; color: #fff; }
-        .price-spinners button:first-child { border-bottom: 1px solid #ccc; }
+        .price-spinners button:hover {
+            background: #d4af37;
+            color: #fff;
+        }
+
+        .price-spinners button:first-child {
+            border-bottom: 1px solid #ccc;
+        }
 
         /* STYLE CHECKBOX HIỂN THỊ */
         .display-options {
-            display: flex; gap: 20px; background: #fff;
-            padding: 8px 15px; border-radius: 5px;
-            border: 1px solid #e1e8ed; margin-top: 5px;
+            display: flex;
+            gap: 20px;
+            background: #fff;
+            padding: 8px 15px;
+            border-radius: 5px;
+            border: 1px solid #e1e8ed;
+            margin-top: 5px;
         }
 
         .display-options label {
-            margin-bottom: 0; display: flex; align-items: center; gap: 8px;
-            cursor: pointer; text-transform: none; color: #222; font-weight: 600; font-size: 14px;
+            margin-bottom: 0;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            text-transform: none;
+            color: #222;
+            font-weight: 600;
+            font-size: 14px;
         }
 
-        .display-options input[type="checkbox"] { width: 16px; height: 16px; accent-color: var(--bordeaux); cursor: pointer; }
+        .display-options input[type="checkbox"] {
+            width: 16px;
+            height: 16px;
+            accent-color: var(--bordeaux);
+            cursor: pointer;
+        }
 
         .btn-delete-item {
-            background: #dc3545; color: white; border: none;
-            padding: 4px 10px; border-radius: 4px; font-size: 12px; font-weight: bold; cursor: pointer;
+            background: #dc3545;
+            color: white;
+            border: none;
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: bold;
+            cursor: pointer;
         }
 
         .btn-reorder-item {
-            background: #e9ecef; color: #495057; border: 1px solid #ced4da;
-            padding: 3px 9px; border-radius: 4px; font-size: 13px; cursor: pointer; line-height: 1;
+            background: #e9ecef;
+            color: #495057;
+            border: 1px solid #ced4da;
+            padding: 3px 9px;
+            border-radius: 4px;
+            font-size: 13px;
+            cursor: pointer;
+            line-height: 1;
         }
-        .btn-reorder-item:hover { background: #d0d7de; }
+
+        .btn-reorder-item:hover {
+            background: #d0d7de;
+        }
 
         .btn-add-item {
-            background: #007bff; color: white; border: none;
-            padding: 10px 20px; border-radius: 5px; font-size: 14px; font-weight: bold;
-            cursor: pointer; margin-bottom: 20px; display: inline-flex; align-items: center; gap: 5px;
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-bottom: 20px;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
         }
 
         .btn-submit {
-            background: #28a745; color: white; border: none; padding: 15px;
-            font-size: 18px; font-weight: bold; width: 100%; border-radius: 6px;
-            cursor: pointer; text-transform: uppercase; box-shadow: 0 4px 6px rgba(40,167,69,0.2);
+            background: #28a745;
+            color: white;
+            border: none;
+            padding: 15px;
+            font-size: 18px;
+            font-weight: bold;
+            width: 100%;
+            border-radius: 6px;
+            cursor: pointer;
+            text-transform: uppercase;
+            box-shadow: 0 4px 6px rgba(40, 167, 69, 0.2);
         }
 
-        .btn-submit:hover { background: #218838; }
+        .btn-submit:hover {
+            background: #218838;
+        }
 
         /* STUDIO PHỐI MÀU */
-        .color-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 15px; }
+        .color-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 15px;
+        }
 
         .color-item {
-            display: flex; align-items: center; justify-content: space-between;
-            padding: 10px; background: #fdfdfd; border: 1px solid #eee; border-radius: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px;
+            background: #fdfdfd;
+            border: 1px solid #eee;
+            border-radius: 5px;
         }
 
-        .color-item input[type="color"] { width: 40px; height: 30px; border: none; cursor: pointer; }
+        .color-item input[type="color"] {
+            width: 40px;
+            height: 30px;
+            border: none;
+            cursor: pointer;
+        }
+
+        .color-group-title {
+            font-weight: bold;
+            color: #6b0f1a;
+            margin: 18px 0 8px 0;
+        }
+
+        .color-note {
+            padding: 10px 14px;
+            background: #fdfaf0;
+            border-left: 4px solid #d4af37;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+
+        .color-note.warn {
+            background: #fff4e5;
+            border-left-color: #e8590c;
+        }
+
+        .btn-reset-colors {
+            margin-top: 18px;
+            padding: 10px 16px;
+            background: #6b0f1a;
+            color: #d4af37;
+            border: none;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .btn-reset-colors:hover {
+            background: #4a0911;
+        }
 
         /* BIỂU ĐỒ */
-        .chart-filters { display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; align-items: center; }
+        .chart-filters {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
 
         .btn-filter {
-            background: #f4f6f8; border: 1px solid #ccc; padding: 8px 15px;
-            border-radius: 5px; cursor: pointer; font-size: 14px; font-weight: bold;
-            color: #555; transition: all 0.2s;
+            background: #f4f6f8;
+            border: 1px solid #ccc;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: bold;
+            color: #555;
+            transition: all 0.2s;
         }
 
-        .btn-filter:hover { background: #e1e8ed; }
-        .btn-filter.active { background: var(--bordeaux); color: var(--gold); border-color: var(--bordeaux); }
+        .btn-filter:hover {
+            background: #e1e8ed;
+        }
+
+        .btn-filter.active {
+            background: var(--bordeaux);
+            color: var(--gold);
+            border-color: var(--bordeaux);
+        }
 
         /* Bộ lọc sản phẩm biểu đồ — chip tùy chỉnh */
-        .product-filter-wrap { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+        .product-filter-wrap {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            align-items: center;
+        }
 
         .pf-item {
-            display: inline-flex; align-items: stretch;
-            background: #f4f6f8; border: 1px solid #ccc; border-radius: 5px; overflow: hidden;
+            display: inline-flex;
+            align-items: stretch;
+            background: #f4f6f8;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            overflow: hidden;
             transition: background 0.15s, border-color 0.15s;
         }
-        .pf-item.active { background: var(--bordeaux); border-color: var(--bordeaux); }
+
+        .pf-item.active {
+            background: var(--bordeaux);
+            border-color: var(--bordeaux);
+        }
 
         .pf-name {
-            background: none; border: none; padding: 7px 13px;
-            font-size: 14px; font-weight: bold; color: #555; cursor: pointer;
+            background: none;
+            border: none;
+            padding: 7px 13px;
+            font-size: 14px;
+            font-weight: bold;
+            color: #555;
+            cursor: pointer;
         }
-        .pf-item.active .pf-name { color: var(--gold); }
-        .pf-name:hover { text-decoration: underline; }
+
+        .pf-item.active .pf-name {
+            color: var(--gold);
+        }
+
+        .pf-name:hover {
+            text-decoration: underline;
+        }
 
         .pf-del {
-            background: none; border: none; border-left: 1px solid rgba(0,0,0,0.12);
-            padding: 5px 9px; cursor: pointer; font-size: 13px; color: #c00; line-height: 1;
+            background: none;
+            border: none;
+            border-left: 1px solid rgba(0, 0, 0, 0.12);
+            padding: 5px 9px;
+            cursor: pointer;
+            font-size: 13px;
+            color: #c00;
+            line-height: 1;
         }
-        .pf-item.active .pf-del { border-left-color: rgba(255,255,255,0.25); color: #ffaaaa; }
-        .pf-del:hover { background: rgba(200,0,0,0.12); }
+
+        .pf-item.active .pf-del {
+            border-left-color: rgba(255, 255, 255, 0.25);
+            color: #ffaaaa;
+        }
+
+        .pf-del:hover {
+            background: rgba(200, 0, 0, 0.12);
+        }
 
 
         /* Điều khiển ghi chú web */
         .negotiable-controls {
-            display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-top: 8px;
         }
 
         .negotiable-controls .size-btn {
-            background: #e9ecef; border: 1px solid #ccc; width: 28px; height: 28px;
-            border-radius: 5px; cursor: pointer; font-weight: bold; font-size: 14px;
-            display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+            background: #e9ecef;
+            border: 1px solid #ccc;
+            width: 28px;
+            height: 28px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
         }
 
-        .negotiable-controls .size-btn:hover { background: var(--gold); color: #fff; border-color: var(--gold); }
+        .negotiable-controls .size-btn:hover {
+            background: var(--gold);
+            color: #fff;
+            border-color: var(--gold);
+        }
 
         .size-display {
-            font-size: 13px; font-weight: 700; color: #555;
-            min-width: 50px; text-align: center;
+            font-size: 13px;
+            font-weight: 700;
+            color: #555;
+            min-width: 50px;
+            text-align: center;
         }
 
         .visible-toggle label {
-            display: flex; align-items: center; gap: 6px; cursor: pointer;
-            font-size: 13px; font-weight: 700; color: #555; text-transform: uppercase; margin: 0;
-        }
-
-        /* Marquee static option */
-        .marquee-options { display: flex; align-items: center; gap: 10px; margin-top: 8px; }
-        .marquee-options label {
-            display: flex; align-items: center; gap: 6px; cursor: pointer;
-            font-size: 13px; font-weight: 700; color: #555; text-transform: none; margin: 0;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 700;
+            color: #555;
+            text-transform: uppercase;
+            margin: 0;
         }
     </style>
 
@@ -324,7 +632,8 @@
                 <p>Email mặc định: <code>admin@vangkimbao.com</code></p>
                 <br>
                 <p><strong>Để đặt lại mật khẩu:</strong></p>
-                <p>1. Truy cập <a href="https://console.firebase.google.com" target="_blank">console.firebase.google.com</a></p>
+                <p>1. Truy cập <a href="https://console.firebase.google.com"
+                        target="_blank">console.firebase.google.com</a></p>
                 <p>2. Chọn project <code>vangkimbao</code></p>
                 <p>3. Vào <strong>Authentication → Users</strong></p>
                 <p>4. Tìm email <code>admin@vangkimbao.com</code> → nhấn <strong>⋮ → Reset Password</strong></p>
@@ -339,7 +648,8 @@
         <div class="admin-header">
             <div>
                 <h1>BÀN ĐIỀU KHIỂN CENTRAL</h1>
-                <p style="font-size:12px;color:var(--gold);margin-top:4px;">Quản lý sản phẩm linh hoạt - Tự động đồng bộ màn hình TV TOÀN CẦU</p>
+                <p style="font-size:12px;color:var(--gold);margin-top:4px;">Quản lý sản phẩm linh hoạt - Tự động đồng bộ
+                    màn hình TV TOÀN CẦU</p>
             </div>
             <button class="logout-btn" onclick="logout()">🔒 Thoát (Khóa lại)</button>
         </div>
@@ -348,7 +658,8 @@
         <div class="panel-card">
             <h3>1. Cập nhật Danh mục sản phẩm & Giá vàng</h3>
             <div id="gold-items-container"></div>
-            <button type="button" class="btn-add-item" onclick="addNewProductRow('','','')">➕ Thêm sản phẩm kinh doanh mới</button>
+            <button type="button" class="btn-add-item" onclick="addNewProductRow('','','')">➕ Thêm sản phẩm kinh doanh
+                mới</button>
         </div>
 
         <!-- PANEL 2: Biểu đồ lịch sử -->
@@ -356,35 +667,42 @@
             <h3>📊 2. Biểu đồ biến động giá (Mua vào & Bán ra)</h3>
             <div class="chart-filters">
                 <div id="productFilterWrap" class="product-filter-wrap"></div>
-                <button class="btn-filter active" id="btn-week"  onclick="updateChart('week')">7 Ngày qua</button>
-                <button class="btn-filter"         id="btn-month" onclick="updateChart('month')">30 Ngày qua</button>
-                <button class="btn-filter"         id="btn-year"  onclick="updateChart('year')">1 Năm qua</button>
-                <button class="btn-filter"         id="btn-all"   onclick="updateChart('all')">Tất cả lịch sử</button>
+                <button class="btn-filter active" id="btn-week" onclick="updateChart('week')">7 Ngày qua</button>
+                <button class="btn-filter" id="btn-month" onclick="updateChart('month')">30 Ngày qua</button>
+                <button class="btn-filter" id="btn-year" onclick="updateChart('year')">1 Năm qua</button>
+                <button class="btn-filter" id="btn-all" onclick="updateChart('all')">Tất cả lịch sử</button>
             </div>
             <canvas id="priceChart" height="120"></canvas>
 
             <!-- Công cụ gộp lịch sử giá -->
             <details style="margin-top:18px;">
-                <summary style="cursor:pointer;font-weight:700;color:var(--bordeaux-dark);font-size:14px;user-select:none;">
+                <summary
+                    style="cursor:pointer;font-weight:700;color:var(--bordeaux-dark);font-size:14px;user-select:none;">
                     🔀 Gộp lịch sử giá của 2 sản phẩm
                 </summary>
                 <div style="margin-top:12px;display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;">
                     <div style="display:flex;flex-direction:column;gap:4px;flex:1;min-width:200px;">
-                        <label style="font-size:13px;font-weight:600;">Tên sản phẩm CẦN GỘP VÀO (sẽ bị xóa tên này)</label>
-                        <input type="text" id="merge-from" style="padding:8px 10px;border:1px solid #ccc;border-radius:5px;font-size:14px;"
-                               placeholder="Tên cũ cần gộp...">
+                        <label style="font-size:13px;font-weight:600;">Tên sản phẩm CẦN GỘP VÀO (sẽ bị xóa tên
+                            này)</label>
+                        <input type="text" id="merge-from"
+                            style="padding:8px 10px;border:1px solid #ccc;border-radius:5px;font-size:14px;"
+                            placeholder="Tên cũ cần gộp...">
                     </div>
                     <div style="font-size:20px;padding-bottom:6px;">→</div>
                     <div style="display:flex;flex-direction:column;gap:4px;flex:1;min-width:200px;">
-                        <label style="font-size:13px;font-weight:600;">Tên sản phẩm GIỮ LẠI (lịch sử sẽ gộp vào đây)</label>
-                        <input type="text" id="merge-to" style="padding:8px 10px;border:1px solid #ccc;border-radius:5px;font-size:14px;"
-                               placeholder="Tên mới giữ lại...">
+                        <label style="font-size:13px;font-weight:600;">Tên sản phẩm GIỮ LẠI (lịch sử sẽ gộp vào
+                            đây)</label>
+                        <input type="text" id="merge-to"
+                            style="padding:8px 10px;border:1px solid #ccc;border-radius:5px;font-size:14px;"
+                            placeholder="Tên mới giữ lại...">
                     </div>
-                    <button onclick="mergeProductHistory()" style="padding:9px 20px;background:var(--bordeaux);color:var(--gold);border:none;border-radius:5px;font-weight:700;cursor:pointer;white-space:nowrap;">
+                    <button onclick="mergeProductHistory()"
+                        style="padding:9px 20px;background:var(--bordeaux);color:var(--gold);border:none;border-radius:5px;font-weight:700;cursor:pointer;white-space:nowrap;">
                         Gộp lịch sử
                     </button>
                 </div>
-                <p style="margin-top:8px;font-size:12px;color:#888;">Toàn bộ bản ghi lịch sử của tên "Gộp vào" sẽ được đổi sang tên "Giữ lại". Không thể hoàn tác.</p>
+                <p style="margin-top:8px;font-size:12px;color:#888;">Toàn bộ bản ghi lịch sử của tên "Gộp vào" sẽ được
+                    đổi sang tên "Giữ lại". Không thể hoàn tác.</p>
             </details>
         </div>
 
@@ -403,31 +721,6 @@
             </div>
             <div class="row">
                 <div class="col">
-                    <label>Nội dung ô ghim Hotline</label>
-                    <input type="text" id="tv-hotline" value="HOTLINE TRỢ GIÁ: 0989.865.333">
-                </div>
-                <div class="col">
-                    <label>Tốc độ chữ chạy đáy TV</label>
-                    <select id="tv-marquee-speed">
-                        <option value="35s">Chạy rất chậm (Dễ đọc)</option>
-                        <option value="25s" selected>Chạy vừa phải (Khuyên dùng)</option>
-                        <option value="15s">Chạy nhanh</option>
-                    </select>
-                </div>
-            </div>
-            <div class="row">
-                <div class="col" style="flex:2;">
-                    <label>Nội dung dòng chữ chạy đáy</label>
-                    <input type="text" id="tv-marquee"
-                        value="VÀNG BẠC KIM BẢO — GIỮ TÍN NHIỆM HƠN GIỮ VÀNG ——— CÔNG TY TNHH MTV THUẬN PHÁT TUYÊN QUANG ——— HOTLINE TRỢ GIÁ: 0989.865.333 — 0981.681.929">
-                    <div class="marquee-options">
-                        <label>
-                            <input type="checkbox" id="tv-marquee-static">
-                            Chữ đứng yên, căn giữa màn hình (không chạy)
-                        </label>
-                    </div>
-                </div>
-                <div class="col" style="flex:1;">
                     <label>Ghi chú dưới bảng giá (Chỉ hiện Web)</label>
                     <input type="text" id="web-negotiable" value="Giá còn có thể thương lượng">
                     <div class="negotiable-controls">
@@ -448,24 +741,30 @@
 
         <!-- PANEL 4: Phối màu -->
         <div class="panel-card">
-            <h3>4. Studio phối màu toàn diện</h3>
-            <div class="color-grid">
-                <div class="color-item"><label>Màu nền chính TV</label>         <input type="color" id="clr-bg-main"     value="#4a0911"></div>
-                <div class="color-item"><label>Màu chữ thương hiệu</label>       <input type="color" id="clr-brand-txt"   value="#d4af37"></div>
-                <div class="color-item"><label>Màu chữ địa chỉ</label>           <input type="color" id="clr-addr-txt"    value="#ffffff"></div>
-                <div class="color-item"><label>Màu nền ô Hotline</label>          <input type="color" id="clr-hl-bg"       value="#6b0f1a"></div>
-                <div class="color-item"><label>Màu chữ ô Hotline</label>          <input type="color" id="clr-hl-txt"      value="#d4af37"></div>
-                <div class="color-item"><label>Màu viền ô Hotline</label>         <input type="color" id="clr-hl-border"   value="#d4af37"></div>
-                <div class="color-item"><label>Màu viền khối bảng giá</label>     <input type="color" id="clr-card-border" value="#d4af37"></div>
-                <div class="color-item"><label>Màu nền lòng bảng giá</label>      <input type="color" id="clr-card-bg"     value="#ffffff"></div>
-                <div class="color-item"><label>Màu nền tiêu đề cột (Th)</label>   <input type="color" id="clr-th-bg"       value="#f4f6f8"></div>
-                <div class="color-item"><label>Màu chữ tiêu đề cột (Th)</label>   <input type="color" id="clr-th-txt"      value="#555555"></div>
-                <div class="color-item"><label>Màu chữ hàng giá vàng (Td)</label> <input type="color" id="clr-td-txt"      value="#222222"></div>
-                <div class="color-item"><label>Màu kẻ vạch ngang dọc</label>      <input type="color" id="clr-td-border"   value="#edf0f2"></div>
-                <div class="color-item"><label>Màu nền thanh chữ chạy</label>     <input type="color" id="clr-mar-bg"      value="#1a0205"></div>
-                <div class="color-item"><label>Màu chữ chạy đáy</label>           <input type="color" id="clr-mar-txt"     value="#d4af37"></div>
-                <div class="color-item"><label>Màu đường viền chữ chạy</label>    <input type="color" id="clr-mar-border"  value="#d4af37"></div>
+            <h3>4. Studio phối màu màn hình TV</h3>
+            <div class="color-note" id="color-note">
+                Bảng màu chuẩn: nền <b>đỏ rượu vang</b>, chữ <b>vàng ánh kim</b>. Các dòng xen kẽ 2 tone màu, ngăn cách bằng đường kẻ nhỏ màu vàng; giữa các cột có đường kẻ dọc mờ.
             </div>
+
+            <div class="color-group-title">Phần đầu màn hình</div>
+            <div class="color-grid">
+                <div class="color-item"><label>Màu nền chính TV</label> <input type="color" id="clr-bg-main" value="#4a0911"></div>
+                <div class="color-item"><label>Màu chữ thương hiệu</label> <input type="color" id="clr-brand-txt" value="#d4af37"></div>
+                <div class="color-item"><label>Màu chữ địa chỉ</label> <input type="color" id="clr-addr-txt" value="#e8d08a"></div>
+            </div>
+
+            <div class="color-group-title">Bảng giá</div>
+            <div class="color-grid">
+                <div class="color-item"><label>Nền hàng tiêu đề cột</label> <input type="color" id="clr-th-bg" value="#3d0710"></div>
+                <div class="color-item"><label>Màu chữ tiêu đề cột</label> <input type="color" id="clr-th-txt" value="#e8c766"></div>
+                <div class="color-item"><label>Nền dòng lẻ (1, 3, 5…)</label> <input type="color" id="clr-row-a" value="#5c0d18"></div>
+                <div class="color-item"><label>Nền dòng chẵn (2, 4, 6…)</label> <input type="color" id="clr-row-b" value="#721422"></div>
+                <div class="color-item"><label>Màu chữ tên & giá vàng</label> <input type="color" id="clr-td-txt" value="#d4af37"></div>
+                <div class="color-item"><label>Đường kẻ ngang (giữa các dòng)</label> <input type="color" id="clr-td-border" value="#9c7a2a"></div>
+                <div class="color-item"><label>Đường kẻ dọc mờ (giữa các cột)</label> <input type="color" id="clr-col-border" value="#7c3022"></div>
+            </div>
+
+            <button type="button" class="btn-reset-colors" onclick="resetTvColors()">↺ Khôi phục bảng màu Đỏ rượu vang – Vàng ánh kim</button>
         </div>
 
         <div style="position:sticky;bottom:20px;z-index:999;">
@@ -489,27 +788,27 @@
 
         const ADMIN_EMAIL = "admin@vangkimbao.com";
         let currentSavedProducts = [];
-        let fullHistoryData       = [];
-        let priceChartInstance    = null;
+        let fullHistoryData = [];
+        let priceChartInstance = null;
         let currentChartTimeframe = 'week';
         let selectedProductFilter = 'all';
 
         const defaultProducts = [
             { name: "Vàng Nhẫn Kim Bảo 9999", buy: "7,850,000", sell: "8,020,000", showWeb: true, showTv: true },
-            { name: "Vàng Nữ Trang 24K",       buy: "7,700,000", sell: "7,950,000", showWeb: true, showTv: true },
-            { name: "Vàng Công Nghệ Ý 18K",    buy: "5,800,000", sell: "6,050,000", showWeb: true, showTv: true }
+            { name: "Vàng Nữ Trang 24K", buy: "7,700,000", sell: "7,950,000", showWeb: true, showTv: true },
+            { name: "Vàng Công Nghệ Ý 18K", buy: "5,800,000", sell: "6,050,000", showWeb: true, showTv: true }
         ];
 
         /* ===================== XÁC THỰC ===================== */
         firebase.auth().onAuthStateChanged((user) => {
             if (user) {
-                document.getElementById('lockScreen').style.display    = 'none';
-                document.getElementById('adminContent').style.display  = 'block';
+                document.getElementById('lockScreen').style.display = 'none';
+                document.getElementById('adminContent').style.display = 'block';
                 loadCurrentSettings();
                 loadPriceHistory();
             } else {
-                document.getElementById('lockScreen').style.display    = 'block';
-                document.getElementById('adminContent').style.display  = 'none';
+                document.getElementById('lockScreen').style.display = 'block';
+                document.getElementById('adminContent').style.display = 'none';
             }
         });
 
@@ -550,9 +849,9 @@
         }
 
         /* ===================== GIỮ TAY / CHUỘT LIÊN TỤC ===================== */
-        let _continuousTimer    = null;
-        let _continuousDelay    = null;
-        let _touchIsContinuous  = false;
+        let _continuousTimer = null;
+        let _continuousDelay = null;
+        let _touchIsContinuous = false;
 
         function _adjustInput(el, amount) {
             let val = parseInt(el.value.replace(/,/g, '')) || 0;
@@ -573,8 +872,8 @@
         }
 
         function stopContinuousAdjust() {
-            if (_continuousTimer) { clearInterval(_continuousTimer);  _continuousTimer = null; }
-            if (_continuousDelay) { clearTimeout(_continuousDelay);   _continuousDelay = null; }
+            if (_continuousTimer) { clearInterval(_continuousTimer); _continuousTimer = null; }
+            if (_continuousDelay) { clearTimeout(_continuousDelay); _continuousDelay = null; }
         }
 
         // Mobile: giữ → liên tục 10,000 | nhấn nhanh → 1 lần 50,000
@@ -605,10 +904,10 @@
             const container = document.getElementById('gold-items-container');
             const rowId = `product-row-${productCounter++}`;
             const webChecked = showWeb !== false ? 'checked' : '';
-            const tvChecked  = showTv  !== false ? 'checked' : '';
+            const tvChecked = showTv !== false ? 'checked' : '';
 
             const escName = name.replace(/"/g, '&quot;');
-            const escBuy  = buy.replace(/"/g, '&quot;');
+            const escBuy = buy.replace(/"/g, '&quot;');
             const escSell = sell.replace(/"/g, '&quot;');
 
             const rowHTML = `
@@ -706,7 +1005,7 @@
         /* ===================== ĐỔI TÊN SẢN PHẨM TRONG LỊCH SỬ ===================== */
         async function renameProductsInHistory(renames) {
             const snap = await db.ref('kimbao_price_history').once('value');
-            const raw  = snap.val();
+            const raw = snap.val();
             if (!raw) return;
 
             const updates = {};
@@ -728,9 +1027,9 @@
 
         function mergeProductHistory() {
             const fromName = document.getElementById('merge-from').value.trim();
-            const toName   = document.getElementById('merge-to').value.trim();
+            const toName = document.getElementById('merge-to').value.trim();
             if (!fromName || !toName) { alert('⚠️ Vui lòng nhập đủ cả hai tên sản phẩm.'); return; }
-            if (fromName === toName)  { alert('⚠️ Hai tên sản phẩm phải khác nhau.'); return; }
+            if (fromName === toName) { alert('⚠️ Hai tên sản phẩm phải khác nhau.'); return; }
 
             if (!confirm(`Gộp toàn bộ lịch sử của:\n"${fromName}"\n\nvào:\n"${toName}"?\n\nHành động này không thể hoàn tác.`)) return;
 
@@ -738,25 +1037,52 @@
                 .then(() => {
                     alert(`✅ Đã gộp xong lịch sử của "${fromName}" vào "${toName}".`);
                     document.getElementById('merge-from').value = '';
-                    document.getElementById('merge-to').value   = '';
+                    document.getElementById('merge-to').value = '';
                 })
                 .catch(err => alert('❌ Lỗi khi gộp: ' + err.message));
+        }
+
+        /* ===================== MÀU MÀN HÌNH TV ===================== */
+        // Bảng màu chuẩn: nền Đỏ rượu vang – chữ Vàng ánh kim (khớp với tivi.html)
+        const TV_DEFAULT_COLORS = {
+            'bg-main': '#4a0911',
+            'brand-txt': '#d4af37',
+            'addr-txt': '#e8d08a',
+            'th-bg': '#3d0710',
+            'th-txt': '#e8c766',
+            'row-a': '#5c0d18',
+            'row-b': '#721422',
+            'td-txt': '#d4af37',
+            'td-border': '#9c7a2a',
+            'col-border': '#7c3022'
+        };
+        const TV_COLOR_KEYS = Object.keys(TV_DEFAULT_COLORS);
+
+        function showColorNote(html) {
+            const note = document.getElementById('color-note');
+            note.innerHTML = html;
+            note.classList.add('warn');
+        }
+
+        function resetTvColors() {
+            TV_COLOR_KEYS.forEach(k => { document.getElementById('clr-' + k).value = TV_DEFAULT_COLORS[k]; });
+            showColorNote('Đã đặt lại bảng màu Đỏ rượu vang – Vàng ánh kim. Bấm <b>CẬP NHẬT & ĐỒNG BỘ</b> để áp dụng lên TV.');
         }
 
         /* ===================== LƯU & ĐỒNG BỘ ===================== */
         function saveAndSync() {
             let goldData = [];
-            const nowMs  = Date.now();
-            const rows   = document.querySelectorAll('.gold-row');
+            const nowMs = Date.now();
+            const rows = document.querySelectorAll('.gold-row');
             const renames = []; // { row, oldName, newName }
 
             rows.forEach(row => {
-                const nameVal      = row.querySelector('.input-g-name').value.trim();
-                const buyVal       = row.querySelector('.input-g-buy').value.trim()  || '0';
-                const sellValStr   = row.querySelector('.input-g-sell').value.trim() || '0';
-                const showWeb      = row.querySelector('.cb-show-web').checked;
-                const showTv       = row.querySelector('.cb-show-tv').checked;
-                const sellValNum   = parseInt(sellValStr.replace(/,/g, ''));
+                const nameVal = row.querySelector('.input-g-name').value.trim();
+                const buyVal = row.querySelector('.input-g-buy').value.trim() || '0';
+                const sellValStr = row.querySelector('.input-g-sell').value.trim() || '0';
+                const showWeb = row.querySelector('.cb-show-web').checked;
+                const showTv = row.querySelector('.cb-show-tv').checked;
+                const sellValNum = parseInt(sellValStr.replace(/,/g, ''));
                 const originalName = row.dataset.originalName || '';
 
                 // Phát hiện đổi tên: tên cũ khác tên mới và tên cũ đã tồn tại
@@ -796,25 +1122,20 @@
                 return;
             }
 
-            const now     = new Date();
-            const timeStr = `${now.getHours().toString().padStart(2,'0')}:${now.getMinutes().toString().padStart(2,'0')}:${now.getSeconds().toString().padStart(2,'0')} - Ngày ${now.getDate()}/${now.getMonth()+1}/${now.getFullYear()}`;
+            const now = new Date();
+            const timeStr = `${now.getHours().toString().padStart(2, '0')}:${now.getMinutes().toString().padStart(2, '0')}:${now.getSeconds().toString().padStart(2, '0')} - Ngày ${now.getDate()}/${now.getMonth() + 1}/${now.getFullYear()}`;
 
-            const colorKeys   = ['bg-main','brand-txt','addr-txt','hl-bg','hl-txt','hl-border','card-border','card-bg','th-bg','th-txt','td-txt','td-border','mar-bg','mar-txt','mar-border'];
-            const colorsObj   = {};
-            colorKeys.forEach(k => { colorsObj[k] = document.getElementById('clr-' + k).value; });
+            const colorsObj = {};
+            TV_COLOR_KEYS.forEach(k => { colorsObj[k] = document.getElementById('clr-' + k).value; });
 
             const syncPayload = {
-                vbtb_cloned_data:      goldData,
-                vbtb_cloned_time:      timeStr,
-                tv_txt_brand:          document.getElementById('tv-brand').value,
-                tv_txt_address:        document.getElementById('tv-address').value,
-                tv_txt_hotline:        document.getElementById('tv-hotline').value,
-                tv_txt_marquee:        document.getElementById('tv-marquee').value,
-                tv_marquee_static:     document.getElementById('tv-marquee-static').checked,
-                web_txt_negotiable:    document.getElementById('web-negotiable').value,
-                web_negotiable_size:   parseInt(document.getElementById('web-negotiable-size').value) || 20,
+                vbtb_cloned_data: goldData,
+                vbtb_cloned_time: timeStr,
+                tv_txt_brand: document.getElementById('tv-brand').value,
+                tv_txt_address: document.getElementById('tv-address').value,
+                web_txt_negotiable: document.getElementById('web-negotiable').value,
+                web_negotiable_size: parseInt(document.getElementById('web-negotiable-size').value) || 20,
                 web_negotiable_visible: document.getElementById('web-negotiable-visible').checked,
-                tv_marquee_speed:      document.getElementById('tv-marquee-speed').value,
                 colors: colorsObj
             };
 
@@ -857,33 +1178,34 @@
 
                 list.forEach(item => {
                     const sWeb = item.showWeb !== undefined ? item.showWeb : true;
-                    const sTv  = item.showTv  !== undefined ? item.showTv  : true;
+                    const sTv = item.showTv !== undefined ? item.showTv : true;
                     addNewProductRow(item.name, item.buy, item.sell, sWeb, sTv);
                 });
 
                 if (!serverData) return;
 
-                if (serverData.tv_txt_brand)    document.getElementById('tv-brand').value    = serverData.tv_txt_brand;
-                if (serverData.tv_txt_address)  document.getElementById('tv-address').value  = serverData.tv_txt_address;
-                if (serverData.tv_txt_hotline)  document.getElementById('tv-hotline').value  = serverData.tv_txt_hotline;
-                if (serverData.tv_txt_marquee)  document.getElementById('tv-marquee').value  = serverData.tv_txt_marquee;
-                if (serverData.tv_marquee_speed) document.getElementById('tv-marquee-speed').value = serverData.tv_marquee_speed;
+                if (serverData.tv_txt_brand) document.getElementById('tv-brand').value = serverData.tv_txt_brand;
+                if (serverData.tv_txt_address) document.getElementById('tv-address').value = serverData.tv_txt_address;
 
-                document.getElementById('tv-marquee-static').checked = !!serverData.tv_marquee_static;
-
-                if (serverData.web_txt_negotiable)    document.getElementById('web-negotiable').value = serverData.web_txt_negotiable;
+                if (serverData.web_txt_negotiable) document.getElementById('web-negotiable').value = serverData.web_txt_negotiable;
                 if (serverData.web_negotiable_size) {
-                    document.getElementById('web-negotiable-size').value   = serverData.web_negotiable_size;
-                    document.getElementById('neg-size-val').textContent    = serverData.web_negotiable_size;
+                    document.getElementById('web-negotiable-size').value = serverData.web_negotiable_size;
+                    document.getElementById('neg-size-val').textContent = serverData.web_negotiable_size;
                 }
                 if (serverData.web_negotiable_visible !== undefined) {
                     document.getElementById('web-negotiable-visible').checked = serverData.web_negotiable_visible !== false;
                 }
 
                 if (serverData.colors) {
-                    for (const [key, val] of Object.entries(serverData.colors)) {
-                        const el = document.getElementById('clr-' + key);
-                        if (el) el.value = val;
+                    // Bộ màu cũ (bảng trắng, có ô hotline & đường kẻ) không còn hợp với TV mới:
+                    // giữ bảng màu Đỏ rượu vang – Vàng ánh kim trong ô chọn và nhắc bấm Cập nhật để áp dụng.
+                    if (serverData.colors['card-bg'] !== undefined || serverData.colors['row-a'] === undefined) {
+                        showColorNote('⚠️ TV đang dùng bộ màu cũ. Các ô bên dưới đã được đặt sẵn bảng màu Đỏ rượu vang – Vàng ánh kim — bấm <b>CẬP NHẬT & ĐỒNG BỘ</b> để áp dụng lên TV.');
+                    } else {
+                        for (const [key, val] of Object.entries(serverData.colors)) {
+                            const el = document.getElementById('clr-' + key);
+                            if (el) el.value = val;
+                        }
                     }
                 }
             }).catch(() => {
@@ -975,8 +1297,8 @@
 
         function reorderProductTv(name, direction) {
             const container = document.getElementById('gold-items-container');
-            const rows      = Array.from(container.querySelectorAll('.gold-row'));
-            const idx       = rows.findIndex(r => r.querySelector('.input-g-name').value.trim() === name);
+            const rows = Array.from(container.querySelectorAll('.gold-row'));
+            const idx = rows.findIndex(r => r.querySelector('.input-g-name').value.trim() === name);
             if (idx === -1) return;
             const newIdx = direction === 'up' ? idx - 1 : idx + 1;
             if (newIdx < 0 || newIdx >= rows.length) return;
@@ -1044,9 +1366,9 @@
 
             const now = Date.now();
             let limitMs = 0;
-            if (timeframe === 'week')  limitMs = now - 7   * 24 * 60 * 60 * 1000;
-            if (timeframe === 'month') limitMs = now - 30  * 24 * 60 * 60 * 1000;
-            if (timeframe === 'year')  limitMs = now - 365 * 24 * 60 * 60 * 1000;
+            if (timeframe === 'week') limitMs = now - 7 * 24 * 60 * 60 * 1000;
+            if (timeframe === 'month') limitMs = now - 30 * 24 * 60 * 60 * 1000;
+            if (timeframe === 'year') limitMs = now - 365 * 24 * 60 * 60 * 1000;
 
             const filtered = limitMs > 0
                 ? fullHistoryData.filter(e => e.timestamp >= limitMs)
@@ -1065,9 +1387,9 @@
             const selectedProduct = selectedProductFilter;
             const displayNames = selectedProduct === 'all' ? Array.from(productNames) : [selectedProduct];
 
-            // Build dữ liệu theo ngày (giá giữ lâu nhất trong 7:00–21:00)
+            // Build dữ liệu theo ngày (giá giữ lâu nhất trong 9:00–19:00)
             const allDayKeys = new Set();
-            const productDailyBuy  = {};
+            const productDailyBuy = {};
             const productDailySell = {};
 
             displayNames.forEach(name => {
@@ -1077,8 +1399,8 @@
                     .map(e => {
                         const p = e.data.find(x => x.name === name);
                         return {
-                            ts:   e.timestamp,
-                            buy:  parseInt(p.buy.replace(/,/g, '')),
+                            ts: e.timestamp,
+                            buy: parseInt(p.buy.replace(/,/g, '')),
                             sell: parseInt(p.sell.replace(/,/g, ''))
                         };
                     });
@@ -1086,22 +1408,22 @@
                 // Nhóm theo ngày
                 const days = {};
                 history.forEach(entry => {
-                    const d   = new Date(entry.ts);
-                    const key = `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+                    const d = new Date(entry.ts);
+                    const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
                     if (!days[key]) days[key] = [];
                     days[key].push(entry);
                 });
 
-                productDailyBuy[name]  = {};
+                productDailyBuy[name] = {};
                 productDailySell[name] = {};
 
                 Object.entries(days).forEach(([key, dayEntries]) => {
                     const [yr, mo, dy] = key.split('-').map(Number);
-                    const win7  = new Date(yr, mo-1, dy, 7,  0, 0, 0).getTime();
-                    const win21 = new Date(yr, mo-1, dy, 21, 0, 0, 0).getTime();
+                    const win9 = new Date(yr, mo - 1, dy, 9, 0, 0, 0).getTime();
+                    const win19 = new Date(yr, mo - 1, dy, 19, 0, 0, 0).getTime();
 
-                    // Chỉ lấy các điểm trong 7:00–21:00
-                    const inWindow = dayEntries.filter(e => e.ts >= win7 && e.ts < win21);
+                    // Chỉ lấy các điểm trong 9:00–19:00
+                    const inWindow = dayEntries.filter(e => e.ts >= win9 && e.ts < win19);
 
                     if (inWindow.length === 0) return; // Bỏ qua ngày không có dữ liệu trong khung giờ
 
@@ -1109,14 +1431,14 @@
                     const periods = [];
                     for (let i = 0; i < inWindow.length; i++) {
                         const startTs = inWindow[i].ts;
-                        const endTs   = i < inWindow.length - 1
-                            ? inWindow[i+1].ts
-                            : win21;
+                        const endTs = i < inWindow.length - 1
+                            ? inWindow[i + 1].ts
+                            : win19;
                         periods.push({ dur: endTs - startTs, buy: inWindow[i].buy, sell: inWindow[i].sell });
                     }
 
                     const best = periods.reduce((mx, p) => p.dur > mx.dur ? p : mx, periods[0]);
-                    productDailyBuy[name][key]  = best.buy;
+                    productDailyBuy[name][key] = best.buy;
                     productDailySell[name][key] = best.sell;
                     allDayKeys.add(key);
                 });
@@ -1135,26 +1457,26 @@
                 const shortName = displayNames.length > 1 ? name : null;
 
                 datasets.push({
-                    label:           shortName ? `${name} — Mua` : 'Giá Mua Vào',
-                    data:            sortedKeys.map(k => productDailyBuy[name]  ? (productDailyBuy[name][k]  ?? null) : null),
-                    borderColor:     '#2f9e44',
+                    label: shortName ? `${name} — Mua` : 'Giá Mua Vào',
+                    data: sortedKeys.map(k => productDailyBuy[name] ? (productDailyBuy[name][k] ?? null) : null),
+                    borderColor: '#2f9e44',
                     backgroundColor: '#2f9e44',
-                    fill:            false,
-                    tension:         0.15,
-                    borderWidth:     2.5,
-                    pointRadius:     3,
-                    borderDash:      [6, 3]
+                    fill: false,
+                    tension: 0.15,
+                    borderWidth: 2.5,
+                    pointRadius: 3,
+                    borderDash: [6, 3]
                 });
 
                 datasets.push({
-                    label:           shortName ? `${name} — Bán` : 'Giá Bán Ra',
-                    data:            sortedKeys.map(k => productDailySell[name] ? (productDailySell[name][k] ?? null) : null),
-                    borderColor:     '#e03131',
+                    label: shortName ? `${name} — Bán` : 'Giá Bán Ra',
+                    data: sortedKeys.map(k => productDailySell[name] ? (productDailySell[name][k] ?? null) : null),
+                    borderColor: '#e03131',
                     backgroundColor: '#e03131',
-                    fill:            false,
-                    tension:         0.15,
-                    borderWidth:     2.5,
-                    pointRadius:     3
+                    fill: false,
+                    tension: 0.15,
+                    borderWidth: 2.5,
+                    pointRadius: 3
                 });
             });
 
@@ -1165,7 +1487,7 @@
                 type: 'line',
                 data: { labels, datasets },
                 options: {
-                    responsive:  true,
+                    responsive: true,
                     interaction: { mode: 'index', intersect: false },
                     plugins: {
                         legend: { position: 'top' },
