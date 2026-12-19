@@ -470,6 +470,16 @@
             padding: 6px;
         }
 
+        .color-item.effect-item {
+            grid-column: 1 / -1;
+            justify-content: flex-start;
+            gap: 20px;
+        }
+
+        .color-item.effect-item select {
+            max-width: none;
+        }
+
         /* PHONG CÁCH BẢNG GIÁ */
         .style-grid {
             display: grid;
@@ -877,8 +887,8 @@
 
             <div class="color-group-title">Trang trí theo mùa</div>
             <div class="color-grid">
-                <div class="color-item"><label>Hiệu ứng trang trí</label>
-                    <select id="tv-effect" onchange="renderStyles()">
+                <div class="color-item effect-item"><label>Hiệu ứng trang trí</label>
+                    <select id="tv-effect" onchange="renderStyles('tv')">
                         <option value="none">Không trang trí</option>
                         <option value="christmas">🎄 Giáng sinh (tuyết rơi, cây thông, quà, dây đèn)</option>
                     </select>
@@ -898,7 +908,36 @@
 
             <div class="style-save-row">
                 <input type="text" id="new-style-name" maxlength="40" placeholder="Tên phong cách mới (VD: Tết Nguyên Đán)">
-                <button type="button" class="btn-reset-colors" onclick="saveNewStyle()">💾 Lưu màu & trang trí hiện tại thành phong cách</button>
+                <button type="button" class="btn-reset-colors" onclick="saveNewStyle('tv')">💾 Lưu màu & trang trí hiện tại thành phong cách</button>
+            </div>
+        </div>
+
+        <!-- PANEL 6: Phong cách trang web -->
+        <div class="panel-card">
+            <h3>6. Phong cách trang web khách hàng (index)</h3>
+            <div class="color-note">
+                Bấm <b>Áp dụng lên trang web</b> để đổi ngay màu sắc & trang trí cho khách đang xem web (không ảnh hưởng giá vàng).
+                Muốn tạo phong cách mới: chỉnh màu bên dưới, chọn trang trí, đặt tên rồi bấm <b>Lưu phong cách</b>.
+            </div>
+
+            <div class="style-grid" id="web-style-list"></div>
+
+            <div class="color-group-title">Màu trang web</div>
+            <div class="color-grid" id="web-color-grid"></div>
+
+            <div class="color-group-title">Trang trí theo mùa</div>
+            <div class="color-grid">
+                <div class="color-item effect-item"><label>Hiệu ứng trang trí</label>
+                    <select id="web-effect" onchange="renderStyles('web')">
+                        <option value="none">Không trang trí</option>
+                        <option value="christmas">🎄 Giáng sinh (tuyết rơi, cây thông, quà, dây đèn)</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="style-save-row">
+                <input type="text" id="web-new-style-name" maxlength="40" placeholder="Tên phong cách web mới (VD: Tết Nguyên Đán)">
+                <button type="button" class="btn-reset-colors" onclick="saveNewStyle('web')">💾 Lưu màu & trang trí hiện tại thành phong cách</button>
             </div>
         </div>
 
@@ -1199,29 +1238,95 @@
             note.classList.add('warn');
         }
 
-        /* ===================== PHONG CÁCH BẢNG GIÁ ===================== */
-        // Phong cách có sẵn (không xoá được)
-        const BUILTIN_STYLES = [
-            { name: 'Đỏ rượu vang – Vàng ánh kim', effect: 'none', colors: { ...TV_DEFAULT_COLORS } },
-            {
-                name: 'Giáng sinh – Noel', effect: 'christmas', colors: {
-                    'bg-main': '#0b3b2a',
-                    'brand-txt': '#f5d76e',
-                    'addr-txt': '#f3e9c6',
-                    'th-bg': '#8b1420',
-                    'th-txt': '#fff1c1',
-                    'row-a': '#0f4733',
-                    'row-b': '#135a40',
-                    'td-txt': '#f5d76e',
-                    'td-border': '#c9a640',
-                    'col-border': '#2e6b4f'
-                }
-            }
-        ];
+        /* ===================== PHONG CÁCH (TV & TRANG WEB) ===================== */
         const EFFECT_LABELS = { none: 'Không trang trí', christmas: '🎄 Giáng sinh' };
 
-        // Phong cách người dùng tự lưu — lưu trên Firebase tại kimbao_sync_data/tv_styles
-        let customStyles = [];
+        // Màu trang web (index.html) — mặc định = giao diện Kim Bảo cổ điển hiện tại
+        const WEB_COLOR_FIELDS = [
+            ['page-bg', 'Nền toàn trang', '#f7f9fa'],
+            ['header-bg', 'Nền đầu trang (thanh trên cùng)', '#4a0911'],
+            ['header-bg2', 'Nền đầu trang (màu chuyển)', '#6b0f1a'],
+            ['accent', 'Màu nhấn vàng (tên, viền, chữ chạy)', '#d4af37'],
+            ['card-bg', 'Nền khung bảng giá & cam kết', '#ffffff'],
+            ['card-border', 'Viền khung', '#e1e8ed'],
+            ['card-head-bg', 'Nền tiêu đề "Bảng giá vàng"', '#6b0f1a'],
+            ['timebar-bg', 'Nền dòng thời gian / dòng rê chuột', '#fdfaf0'],
+            ['title-txt', 'Chữ tên sản phẩm & tiêu đề mục', '#6b0f1a'],
+            ['th-bg', 'Nền hàng tiêu đề cột', '#f4f6f8'],
+            ['th-txt', 'Chữ tiêu đề cột', '#555555'],
+            ['line', 'Đường kẻ bảng', '#edf0f2'],
+            ['text', 'Chữ nội dung', '#222222'],
+            ['buy', 'Chữ giá mua vào', '#2f9e44'],
+            ['sell', 'Chữ giá bán ra', '#e03131'],
+            ['footer-bg', 'Nền chân trang', '#1a0205']
+        ];
+        const WEB_DEFAULT_COLORS = {};
+        WEB_COLOR_FIELDS.forEach(f => { WEB_DEFAULT_COLORS[f[0]] = f[2]; });
+
+        const STYLE_TARGETS = {
+            tv: {
+                label: 'TV',
+                prefix: 'clr-',
+                defaults: TV_DEFAULT_COLORS,
+                effectSel: 'tv-effect',
+                listId: 'style-list',
+                nameInput: 'new-style-name',
+                colorsField: 'colors',
+                effectField: 'tv_effect',
+                stylesField: 'tv_styles',
+                custom: [],
+                builtins: [
+                    { name: 'Đỏ rượu vang – Vàng ánh kim', effect: 'none', colors: { ...TV_DEFAULT_COLORS } },
+                    {
+                        name: 'Giáng sinh – Noel', effect: 'christmas', colors: {
+                            'bg-main': '#0b3b2a', 'brand-txt': '#f5d76e', 'addr-txt': '#f3e9c6',
+                            'th-bg': '#8b1420', 'th-txt': '#fff1c1', 'row-a': '#0f4733', 'row-b': '#135a40',
+                            'td-txt': '#f5d76e', 'td-border': '#c9a640', 'col-border': '#2e6b4f'
+                        }
+                    }
+                ],
+                // Ảnh xem trước nhỏ trên thẻ phong cách
+                preview: (c, xmas) => `
+                    <div class="style-preview" style="background:${c['bg-main']};">
+                        <div class="pv-brand" style="color:${c['brand-txt']};">${xmas ? '🎄 ' : ''}VÀNG KIM BẢO${xmas ? ' 🎁' : ''}</div>
+                        <div class="pv-row" style="background:${c['th-bg']};color:${c['th-txt']};border-top:1px solid ${c['td-border']};border-bottom:1px solid ${c['td-border']};"><span>SẢN PHẨM</span><span>MUA</span><span>BÁN</span></div>
+                        <div class="pv-row" style="background:${c['row-a']};color:${c['td-txt']};border-bottom:1px solid ${c['td-border']};"><span>Nhẫn 9999</span><span>7,850</span><span>8,020</span></div>
+                        <div class="pv-row" style="background:${c['row-b']};color:${c['td-txt']};border-bottom:1px solid ${c['td-border']};"><span>Vàng 24K</span><span>7,700</span><span>7,950</span></div>
+                    </div>`
+            },
+            web: {
+                label: 'trang web',
+                prefix: 'wclr-',
+                defaults: WEB_DEFAULT_COLORS,
+                effectSel: 'web-effect',
+                listId: 'web-style-list',
+                nameInput: 'web-new-style-name',
+                colorsField: 'web_colors',
+                effectField: 'web_effect',
+                stylesField: 'web_styles',
+                custom: [],
+                builtins: [
+                    { name: 'Kim Bảo cổ điển (nền sáng)', effect: 'none', colors: { ...WEB_DEFAULT_COLORS } },
+                    {
+                        name: 'Giáng sinh – Noel', effect: 'christmas', colors: {
+                            'page-bg': '#0a3324', 'header-bg': '#07261b', 'header-bg2': '#0f4733', 'accent': '#f5d76e',
+                            'card-bg': '#0f4733', 'card-border': '#2e6b4f', 'card-head-bg': '#8b1420', 'timebar-bg': '#135a40',
+                            'title-txt': '#f5d76e', 'th-bg': '#8b1420', 'th-txt': '#fff1c1', 'line': '#2e6b4f',
+                            'text': '#f3e9c6', 'buy': '#f5d76e', 'sell': '#f5d76e', 'footer-bg': '#07261b'
+                        }
+                    }
+                ],
+                preview: (c, xmas) => `
+                    <div class="style-preview" style="background:${c['page-bg']};padding:0 0 8px;">
+                        <div class="pv-brand" style="background:linear-gradient(135deg,${c['header-bg']},${c['header-bg2']});color:${c['accent']};padding:8px;border-bottom:3px solid ${c['accent']};">${xmas ? '🎄 ' : ''}VÀNG KIM BẢO${xmas ? ' 🎁' : ''}</div>
+                        <div style="margin:0 8px;background:${c['card-bg']};border:1px solid ${c['card-border']};border-radius:4px;overflow:hidden;">
+                            <div class="pv-row" style="justify-content:center;background:${c['card-head-bg']};color:${c['accent']};">BẢNG GIÁ VÀNG</div>
+                            <div class="pv-row" style="background:${c['th-bg']};color:${c['th-txt']};border-bottom:1px solid ${c['line']};"><span>SẢN PHẨM</span><span>MUA</span><span>BÁN</span></div>
+                            <div class="pv-row" style="border-bottom:1px solid ${c['line']};"><span style="color:${c['title-txt']};">Nhẫn 9999</span><span style="color:${c['buy']};">7,850</span><span style="color:${c['sell']};">8,020</span></div>
+                        </div>
+                    </div>`
+            }
+        };
 
         function escHTML(str) {
             const div = document.createElement('div');
@@ -1229,49 +1334,52 @@
             return div.innerHTML;
         }
 
-        function getPickerColors() {
-            const c = {};
-            TV_COLOR_KEYS.forEach(k => { c[k] = document.getElementById('clr-' + k).value.toLowerCase(); });
+        function safeColor(v, fallback) {
+            return (typeof v === 'string' && /^#[0-9a-fA-F]{3,8}$/.test(v)) ? v : fallback;
+        }
+
+        function getPickerColors(t) {
+            const T = STYLE_TARGETS[t], c = {};
+            Object.keys(T.defaults).forEach(k => { c[k] = document.getElementById(T.prefix + k).value.toLowerCase(); });
             return c;
         }
 
-        function getPickerEffect() {
-            return document.getElementById('tv-effect').value;
+        function getPickerEffect(t) {
+            return document.getElementById(STYLE_TARGETS[t].effectSel).value;
         }
 
-        function setPickers(style) {
-            TV_COLOR_KEYS.forEach(k => {
-                const v = (style.colors && style.colors[k]) || TV_DEFAULT_COLORS[k];
-                document.getElementById('clr-' + k).value = v;
+        function setPickers(t, style) {
+            const T = STYLE_TARGETS[t];
+            Object.keys(T.defaults).forEach(k => {
+                document.getElementById(T.prefix + k).value = safeColor(style.colors && style.colors[k], T.defaults[k]);
             });
-            document.getElementById('tv-effect').value = style.effect || 'none';
+            document.getElementById(T.effectSel).value = style.effect || 'none';
         }
 
-        function styleMatchesPickers(style) {
-            const cur = getPickerColors();
-            if ((style.effect || 'none') !== getPickerEffect()) return false;
-            return TV_COLOR_KEYS.every(k => ((style.colors && style.colors[k]) || TV_DEFAULT_COLORS[k]).toLowerCase() === cur[k]);
+        function styleMatchesPickers(t, style) {
+            const T = STYLE_TARGETS[t], cur = getPickerColors(t);
+            if ((style.effect || 'none') !== getPickerEffect(t)) return false;
+            return Object.keys(T.defaults).every(k =>
+                safeColor(style.colors && style.colors[k], T.defaults[k]).toLowerCase() === cur[k]);
         }
 
-        function allStyles() {
-            return BUILTIN_STYLES.map(s => ({ ...s, builtin: true }))
-                .concat(customStyles.map((s, i) => ({ ...s, builtin: false, idx: i })));
+        function allStyles(t) {
+            const T = STYLE_TARGETS[t];
+            return T.builtins.map(s => ({ ...s, builtin: true }))
+                .concat(T.custom.map((s, i) => ({ ...s, builtin: false, idx: i })));
         }
 
-        function renderStyles() {
-            const list = document.getElementById('style-list');
+        function renderStyles(t) {
+            if (!t) { renderStyles('tv'); renderStyles('web'); return; }
+            const T = STYLE_TARGETS[t];
+            const list = document.getElementById(T.listId);
             if (!list) return;
-            const styles = allStyles();
-            list.innerHTML = styles.map((s, i) => {
-                const c = { ...TV_DEFAULT_COLORS, ...(s.colors || {}) };
-                const active = styleMatchesPickers(s);
+            list.innerHTML = allStyles(t).map((s, i) => {
+                const c = {};
+                Object.keys(T.defaults).forEach(k => { c[k] = safeColor(s.colors && s.colors[k], T.defaults[k]); });
+                const active = styleMatchesPickers(t, s);
                 return `<div class="style-card${active ? ' active' : ''}">
-                    <div class="style-preview" style="background:${escHTML(c['bg-main'])};">
-                        <div class="pv-brand" style="color:${escHTML(c['brand-txt'])};">${s.effect === 'christmas' ? '🎄 ' : ''}VÀNG KIM BẢO${s.effect === 'christmas' ? ' 🎁' : ''}</div>
-                        <div class="pv-row" style="background:${escHTML(c['th-bg'])};color:${escHTML(c['th-txt'])};border-top:1px solid ${escHTML(c['td-border'])};border-bottom:1px solid ${escHTML(c['td-border'])};"><span>SẢN PHẨM</span><span>MUA</span><span>BÁN</span></div>
-                        <div class="pv-row" style="background:${escHTML(c['row-a'])};color:${escHTML(c['td-txt'])};border-bottom:1px solid ${escHTML(c['td-border'])};"><span>Nhẫn 9999</span><span>7,850</span><span>8,020</span></div>
-                        <div class="pv-row" style="background:${escHTML(c['row-b'])};color:${escHTML(c['td-txt'])};border-bottom:1px solid ${escHTML(c['td-border'])};"><span>Vàng 24K</span><span>7,700</span><span>7,950</span></div>
-                    </div>
+                    ${T.preview(c, s.effect === 'christmas')}
                     <div class="style-info">
                         <div class="style-name">${escHTML(s.name)}</div>
                         <div class="style-badges">
@@ -1280,69 +1388,91 @@
                             ${active ? '<span class="badge-active">✔ Đang chọn</span>' : ''}
                         </div>
                         <div class="style-actions">
-                            <button type="button" class="btn-apply" onclick="applyStyle(${i})">Áp dụng lên TV</button>
-                            ${s.builtin ? '' : `<button type="button" class="btn-del" onclick="deleteStyle(${s.idx})" title="Xoá phong cách">🗑</button>`}
+                            <button type="button" class="btn-apply" onclick="applyStyle('${t}', ${i})">Áp dụng lên ${T.label}</button>
+                            ${s.builtin ? '' : `<button type="button" class="btn-del" onclick="deleteStyle('${t}', ${s.idx})" title="Xoá phong cách">🗑</button>`}
                         </div>
                     </div>
                 </div>`;
             }).join('');
         }
 
-        // Áp dụng ngay lên TV: chỉ cập nhật màu & trang trí, không đụng tới giá vàng
-        function applyStyle(i) {
-            const s = allStyles()[i];
+        // Áp dụng ngay: chỉ cập nhật màu & trang trí, không đụng tới giá vàng
+        function applyStyle(t, i) {
+            const T = STYLE_TARGETS[t];
+            const s = allStyles(t)[i];
             if (!s) return;
-            setPickers(s);
-            const colors = getPickerColors();
-            db.ref('kimbao_sync_data').update({ colors: colors, tv_effect: s.effect || 'none' })
+            setPickers(t, s);
+            const upd = {};
+            upd[T.colorsField] = getPickerColors(t);
+            upd[T.effectField] = s.effect || 'none';
+            db.ref('kimbao_sync_data').update(upd)
                 .then(() => {
-                    renderStyles();
-                    alert(`✅ Đã áp dụng phong cách "${s.name}" lên màn hình TV.`);
+                    renderStyles(t);
+                    alert(`✅ Đã áp dụng phong cách "${s.name}" lên ${T.label}.`);
                 })
                 .catch(err => alert('❌ Lỗi áp dụng phong cách: ' + err.message));
         }
 
-        function saveStylesToServer() {
-            return db.ref('kimbao_sync_data/tv_styles').set(customStyles);
+        function saveStylesToServer(t) {
+            const T = STYLE_TARGETS[t];
+            return db.ref('kimbao_sync_data/' + T.stylesField).set(T.custom);
         }
 
-        function saveNewStyle() {
-            const input = document.getElementById('new-style-name');
+        function saveNewStyle(t) {
+            const T = STYLE_TARGETS[t];
+            const input = document.getElementById(T.nameInput);
             const name = input.value.trim();
             if (!name) { alert('Vui lòng đặt tên cho phong cách mới.'); input.focus(); return; }
-            if (BUILTIN_STYLES.some(s => s.name.toLowerCase() === name.toLowerCase())) {
+            if (T.builtins.some(s => s.name.toLowerCase() === name.toLowerCase())) {
                 alert('Tên này trùng với phong cách có sẵn. Vui lòng chọn tên khác.');
                 return;
             }
-            const newStyle = { name: name, effect: getPickerEffect(), colors: getPickerColors() };
-            const existing = customStyles.findIndex(s => s.name.toLowerCase() === name.toLowerCase());
+            const newStyle = { name: name, effect: getPickerEffect(t), colors: getPickerColors(t) };
+            const existing = T.custom.findIndex(s => s.name.toLowerCase() === name.toLowerCase());
             if (existing >= 0) {
-                if (!confirm(`Phong cách "${customStyles[existing].name}" đã tồn tại. Ghi đè bằng màu & trang trí hiện tại?`)) return;
-                customStyles[existing] = newStyle;
+                if (!confirm(`Phong cách "${T.custom[existing].name}" đã tồn tại. Ghi đè bằng màu & trang trí hiện tại?`)) return;
+                T.custom[existing] = newStyle;
             } else {
-                customStyles.push(newStyle);
+                T.custom.push(newStyle);
             }
-            saveStylesToServer()
+            saveStylesToServer(t)
                 .then(() => {
                     input.value = '';
-                    renderStyles();
-                    alert(`💾 Đã lưu phong cách "${name}". Bấm "Áp dụng lên TV" khi muốn dùng.`);
+                    renderStyles(t);
+                    alert(`💾 Đã lưu phong cách "${name}". Bấm "Áp dụng lên ${T.label}" khi muốn dùng.`);
                 })
                 .catch(err => alert('❌ Lỗi lưu phong cách: ' + err.message));
         }
 
-        function deleteStyle(idx) {
-            const s = customStyles[idx];
-            if (!s || !confirm(`Xoá phong cách "${s.name}"?\n(TV đang hiển thị sẽ không bị thay đổi)`)) return;
-            customStyles.splice(idx, 1);
-            saveStylesToServer()
-                .then(renderStyles)
+        function deleteStyle(t, idx) {
+            const T = STYLE_TARGETS[t];
+            const s = T.custom[idx];
+            if (!s || !confirm(`Xoá phong cách "${s.name}"?\n(${T.label} đang hiển thị sẽ không bị thay đổi)`)) return;
+            T.custom.splice(idx, 1);
+            saveStylesToServer(t)
+                .then(() => renderStyles(t))
                 .catch(err => alert('❌ Lỗi xoá phong cách: ' + err.message));
         }
 
+        function toStyleArray(v) {
+            return Array.isArray(v) ? v.filter(Boolean) : (v ? Object.values(v) : []);
+        }
+
+        // Dựng ô chọn màu trang web
+        function buildWebColorGrid() {
+            const grid = document.getElementById('web-color-grid');
+            if (!grid || grid.childElementCount) return;
+            grid.innerHTML = WEB_COLOR_FIELDS.map(f =>
+                `<div class="color-item"><label>${escHTML(f[1])}</label> <input type="color" id="wclr-${f[0]}" value="${f[2]}"></div>`
+            ).join('');
+        }
+        buildWebColorGrid();
+
         // Cập nhật nhãn "Đang chọn" khi chỉnh tay ô màu
         document.addEventListener('input', e => {
-            if (e.target && e.target.id && e.target.id.indexOf('clr-') === 0) renderStyles();
+            const id = (e.target && e.target.id) || '';
+            if (id.indexOf('clr-') === 0) renderStyles('tv');
+            else if (id.indexOf('wclr-') === 0) renderStyles('web');
         });
 
         /* ===================== LƯU & ĐỒNG BỘ ===================== */
@@ -1413,8 +1543,11 @@
                 web_negotiable_size: parseInt(document.getElementById('web-negotiable-size').value) || 20,
                 web_negotiable_visible: document.getElementById('web-negotiable-visible').checked,
                 colors: colorsObj,
-                tv_effect: getPickerEffect(),
-                tv_styles: customStyles
+                tv_effect: getPickerEffect('tv'),
+                tv_styles: STYLE_TARGETS.tv.custom,
+                web_colors: getPickerColors('web'),
+                web_effect: getPickerEffect('web'),
+                web_styles: STYLE_TARGETS.web.custom
             };
 
             db.ref('kimbao_sync_data').set(syncPayload, error => {
@@ -1462,9 +1595,13 @@
 
                 if (!serverData) { renderStyles(); return; }
 
-                const st = serverData.tv_styles;
-                customStyles = Array.isArray(st) ? st.filter(Boolean) : (st ? Object.values(st) : []);
+                STYLE_TARGETS.tv.custom = toStyleArray(serverData.tv_styles);
+                STYLE_TARGETS.web.custom = toStyleArray(serverData.web_styles);
                 document.getElementById('tv-effect').value = serverData.tv_effect || 'none';
+                document.getElementById('web-effect').value = serverData.web_effect || 'none';
+                if (serverData.web_colors) {
+                    setPickers('web', { colors: serverData.web_colors, effect: serverData.web_effect || 'none' });
+                }
 
                 if (serverData.tv_txt_brand) document.getElementById('tv-brand').value = serverData.tv_txt_brand;
                 if (serverData.tv_txt_address) document.getElementById('tv-address').value = serverData.tv_txt_address;
