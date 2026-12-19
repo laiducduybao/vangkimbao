@@ -762,6 +762,92 @@
                 height: 42px;
             }
         }
+        /* ===== Popup thông báo (bật/tắt trong admin) ===== */
+        #kb-popup {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 10000;
+            background: rgba(0, 0, 0, 0.55);
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            box-sizing: border-box;
+        }
+
+        #kb-popup.show {
+            display: flex;
+        }
+
+        .kb-popup-box {
+            position: relative;
+            width: 100%;
+            max-width: 480px;
+            max-height: 85vh;
+            overflow: auto;
+            background: var(--w-card-bg);
+            color: var(--w-text);
+            border: 2px solid var(--w-accent);
+            border-radius: 12px;
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
+            animation: kbPopIn .25s ease-out;
+        }
+
+        @keyframes kbPopIn {
+            from { transform: scale(.9); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .kb-popup-head {
+            background: var(--w-card-head-bg);
+            color: var(--w-accent);
+            padding: 14px 48px 14px 18px;
+            font-size: 18px;
+            font-weight: 700;
+            border-radius: 10px 10px 0 0;
+        }
+
+        .kb-popup-close {
+            position: absolute;
+            top: 8px;
+            right: 10px;
+            width: 32px;
+            height: 32px;
+            border: none;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.15);
+            color: var(--w-accent);
+            font-size: 22px;
+            line-height: 32px;
+            cursor: pointer;
+        }
+
+        .kb-popup-body {
+            padding: 18px;
+            font-size: 16px;
+            line-height: 1.6;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+
+        .kb-popup-foot {
+            padding: 0 18px 18px;
+            text-align: center;
+        }
+
+        .kb-popup-ok {
+            background: var(--w-accent);
+            color: #1a0205;
+            border: none;
+            border-radius: 8px;
+            padding: 10px 32px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+        }
     </style>
 
     <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
@@ -769,6 +855,16 @@
 </head>
 
 <body>
+
+    <!-- Popup thông báo (nội dung & bật/tắt trong admin) -->
+    <div id="kb-popup" role="dialog" aria-modal="true" aria-labelledby="kb-popup-title">
+        <div class="kb-popup-box">
+            <div class="kb-popup-head" id="kb-popup-title"></div>
+            <button type="button" class="kb-popup-close" id="kb-popup-x" aria-label="Đóng">&times;</button>
+            <div class="kb-popup-body" id="kb-popup-body"></div>
+            <div class="kb-popup-foot"><button type="button" class="kb-popup-ok" id="kb-popup-ok">Đã hiểu</button></div>
+        </div>
+    </div>
 
     <!-- Nút liên hệ nổi -->
     <div class="floating-contact">
@@ -1014,6 +1110,49 @@
             if (name === 'christmas') buildChristmas();
         }
 
+        /* ===== Popup thông báo ===== */
+        let kbPopupShownKey = null;
+        function kbPopupKey(p) {
+            const str = (p.title || '') + '|' + (p.content || '') + '|' + (p.btn || '');
+            let h = 0;
+            for (let i = 0; i < str.length; i++) h = (h * 31 + str.charCodeAt(i)) | 0;
+            return 'kb_popup_' + h;
+        }
+        function closePopup() {
+            document.getElementById('kb-popup').classList.remove('show');
+            if (kbPopupShownKey) {
+                try { sessionStorage.setItem(kbPopupShownKey, '1'); } catch (e) { }
+            }
+        }
+        function applyPopup(p) {
+            const box = document.getElementById('kb-popup');
+            if (!p || p.enabled !== true || !(p.title || p.content)) {
+                box.classList.remove('show');
+                kbPopupShownKey = null;
+                return;
+            }
+            const key = kbPopupKey(p);
+            if (key === kbPopupShownKey) return; // đang hiện / đã hiện nội dung này
+            let seen = false;
+            if (p.mode !== 'always') {
+                try { seen = sessionStorage.getItem(key) === '1'; } catch (e) { }
+            }
+            kbPopupShownKey = key;
+            if (seen) return;
+            document.getElementById('kb-popup-title').textContent = p.title || 'Thông báo';
+            document.getElementById('kb-popup-body').textContent = p.content || '';
+            document.getElementById('kb-popup-ok').textContent = p.btn || 'Đã hiểu';
+            box.classList.add('show');
+        }
+        document.getElementById('kb-popup-x').addEventListener('click', closePopup);
+        document.getElementById('kb-popup-ok').addEventListener('click', closePopup);
+        document.getElementById('kb-popup').addEventListener('click', function (e) {
+            if (e.target === this) closePopup();
+        });
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape') closePopup();
+        });
+
         db.ref('kimbao_sync_data').on('value', (snapshot) => {
             const serverData = snapshot.val();
             const list = (serverData && serverData.vbtb_cloned_data) ? serverData.vbtb_cloned_data : fallbackData;
@@ -1041,6 +1180,7 @@
             // Phong cách trang web (màu & trang trí) do admin chọn
             applyWebColors(serverData.web_colors);
             applyEffect(serverData.web_effect || 'none');
+            applyPopup(serverData.web_popup);
 
             // Ghi chú dưới bảng giá
             const negEl = document.getElementById('web-live-negotiable');
