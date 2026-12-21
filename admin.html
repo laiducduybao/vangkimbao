@@ -609,6 +609,45 @@
             cursor: pointer;
         }
 
+        .popup-img-box {
+            border: 2px dashed #d9c78f;
+            border-radius: 8px;
+            padding: 14px;
+            background: #fffcf5;
+        }
+
+        .popup-img-actions {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            flex-wrap: wrap;
+            margin-bottom: 10px;
+        }
+
+        .popup-img-actions input[type="text"] {
+            flex: 1;
+            min-width: 220px;
+        }
+
+        .popup-img-preview {
+            display: none;
+            margin-top: 10px;
+            text-align: center;
+        }
+
+        .popup-img-preview img {
+            max-width: 100%;
+            max-height: 320px;
+            border-radius: 6px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+        }
+
+        .popup-img-info {
+            font-size: 13px;
+            color: #777;
+            margin-top: 6px;
+        }
+
         .popup-status {
             padding: 4px 12px;
             border-radius: 20px;
@@ -1009,6 +1048,36 @@
 
             <div class="row">
                 <div class="col">
+                    <label>Loại popup</label>
+                    <select id="popup-type" onchange="togglePopupType()">
+                        <option value="text">📝 Chữ (tiêu đề + nội dung)</option>
+                        <option value="image">🖼️ Hình ảnh</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="row" id="popup-image-row" style="display:none;">
+                <div class="col">
+                    <label>Hình ảnh popup</label>
+                    <div class="popup-img-box">
+                        <div class="popup-img-actions">
+                            <input type="file" id="popup-img-file" accept="image/png,image/jpeg,image/webp,image/gif" onchange="onPopupImageFile(this)">
+                            <button type="button" class="size-btn" onclick="clearPopupImage()">🗑️ Bỏ ảnh</button>
+                        </div>
+                        <div class="popup-img-actions">
+                            <input type="text" id="popup-img-url" placeholder="…hoặc dán link ảnh (bắt đầu bằng https://)" onchange="onPopupImageUrl(this.value)">
+                        </div>
+                        <div class="popup-img-info">Ảnh tải lên được tự thu nhỏ (tối đa 1000px) và nén để web mở nhanh. Tiêu đề & nội dung bên dưới có thể để trống.</div>
+                        <div class="popup-img-preview" id="popup-img-preview">
+                            <img id="popup-img-pv" alt="Xem trước ảnh popup">
+                            <div class="popup-img-info" id="popup-img-size"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col">
                     <label>Tiêu đề popup</label>
                     <input type="text" id="popup-title" maxlength="80" placeholder="VD: 🎄 Thông báo lịch nghỉ Tết">
                 </div>
@@ -1019,7 +1088,7 @@
             </div>
             <div class="row">
                 <div class="col">
-                    <label>Nội dung (xuống dòng bằng phím Enter)</label>
+                    <label id="popup-content-label">Nội dung (xuống dòng bằng phím Enter)</label>
                     <textarea id="popup-content" maxlength="1500" placeholder="Nhập nội dung thông báo cho khách hàng..."></textarea>
                 </div>
             </div>
@@ -1574,6 +1643,91 @@
 
         /* ===================== POPUP THÔNG BÁO WEB ===================== */
         let lastSavedPopup = null;
+        let popupImg = '';  // data:image/... (ảnh tải lên đã nén) hoặc link https://
+
+        function isSafePopupImg(src) {
+            return typeof src === 'string' &&
+                (/^data:image\/(png|jpeg|webp|gif);base64,[A-Za-z0-9+\/=]+$/.test(src) || /^https:\/\/[^\s"'<>]+$/.test(src));
+        }
+
+        function togglePopupType() {
+            const isImg = document.getElementById('popup-type').value === 'image';
+            document.getElementById('popup-image-row').style.display = isImg ? '' : 'none';
+            document.getElementById('popup-content-label').textContent = isImg
+                ? 'Chú thích dưới ảnh (có thể để trống)'
+                : 'Nội dung (xuống dòng bằng phím Enter)';
+        }
+
+        function showPopupImage(src) {
+            popupImg = isSafePopupImg(src) ? src : '';
+            const box = document.getElementById('popup-img-preview');
+            const pv = document.getElementById('popup-img-pv');
+            if (!popupImg) { box.style.display = 'none'; pv.removeAttribute('src'); return; }
+            pv.src = popupImg;
+            box.style.display = 'block';
+            document.getElementById('popup-img-size').textContent = popupImg.indexOf('data:') === 0
+                ? 'Dung lượng sau nén: ~' + Math.round(popupImg.length * 0.75 / 1024) + ' KB'
+                : 'Ảnh từ link ngoài';
+        }
+
+        function clearPopupImage() {
+            document.getElementById('popup-img-file').value = '';
+            document.getElementById('popup-img-url').value = '';
+            showPopupImage('');
+        }
+
+        function onPopupImageUrl(url) {
+            url = (url || '').trim();
+            if (!url) { showPopupImage(''); return; }
+            if (!/^https:\/\/[^\s"'<>]+$/.test(url)) {
+                alert('⚠️ Link ảnh phải bắt đầu bằng https:// và không chứa khoảng trắng.');
+                return;
+            }
+            document.getElementById('popup-img-file').value = '';
+            showPopupImage(url);
+        }
+
+        function onPopupImageFile(input) {
+            const file = input.files && input.files[0];
+            if (!file) return;
+            if (!/^image\/(png|jpeg|webp|gif)$/.test(file.type)) {
+                alert('⚠️ Chỉ nhận ảnh PNG, JPG, WEBP hoặc GIF.');
+                input.value = '';
+                return;
+            }
+            const reader = new FileReader();
+            reader.onload = () => {
+                const img = new Image();
+                img.onload = () => {
+                    const MAX = 1000;
+                    let w = img.naturalWidth, h = img.naturalHeight;
+                    const scale = Math.min(1, MAX / Math.max(w, h));
+                    w = Math.round(w * scale); h = Math.round(h * scale);
+                    const cv = document.createElement('canvas');
+                    cv.width = w; cv.height = h;
+                    const ctx = cv.getContext('2d');
+                    ctx.fillStyle = '#ffffff';
+                    ctx.fillRect(0, 0, w, h);
+                    ctx.drawImage(img, 0, 0, w, h);
+                    // Nén dần cho tới khi ảnh nhỏ hơn ~250 KB
+                    let q = 0.85, data = cv.toDataURL('image/jpeg', q);
+                    while (data.length > 340000 && q > 0.4) {
+                        q -= 0.1;
+                        data = cv.toDataURL('image/jpeg', q);
+                    }
+                    if (data.length > 340000) {
+                        alert('⚠️ Ảnh quá lớn, vui lòng chọn ảnh khác nhỏ hơn.');
+                        input.value = '';
+                        return;
+                    }
+                    document.getElementById('popup-img-url').value = '';
+                    showPopupImage(data);
+                };
+                img.onerror = () => alert('⚠️ Không đọc được ảnh này.');
+                img.src = reader.result;
+            };
+            reader.readAsDataURL(file);
+        }
 
         function getPopupForm() {
             return {
@@ -1581,7 +1735,9 @@
                 title: document.getElementById('popup-title').value.trim(),
                 content: document.getElementById('popup-content').value.trim(),
                 btn: document.getElementById('popup-btn').value.trim(),
-                mode: document.getElementById('popup-mode').value === 'always' ? 'always' : 'session'
+                mode: document.getElementById('popup-mode').value === 'always' ? 'always' : 'session',
+                type: document.getElementById('popup-type').value === 'image' ? 'image' : 'text',
+                img: popupImg || ''
             };
         }
 
@@ -1592,6 +1748,11 @@
             document.getElementById('popup-content').value = p.content || '';
             document.getElementById('popup-btn').value = p.btn || '';
             document.getElementById('popup-mode').value = p.mode === 'always' ? 'always' : 'session';
+            document.getElementById('popup-type').value = p.type === 'image' ? 'image' : 'text';
+            document.getElementById('popup-img-file').value = '';
+            document.getElementById('popup-img-url').value = (p.img && p.img.indexOf('https://') === 0) ? p.img : '';
+            showPopupImage(p.img || '');
+            togglePopupType();
             updatePopupStatus(p.enabled === true);
         }
 
@@ -1603,9 +1764,17 @@
 
         function savePopup() {
             const p = getPopupForm();
-            if (p.enabled && !p.title && !p.content) {
-                alert('⚠️ Vui lòng nhập tiêu đề hoặc nội dung trước khi bật popup.');
-                return;
+            if (p.type === 'image') {
+                if (p.enabled && !p.img) {
+                    alert('⚠️ Vui lòng chọn ảnh (hoặc dán link ảnh) trước khi bật popup hình ảnh.');
+                    return;
+                }
+            } else {
+                p.img = ''; // popup chữ: không lưu kèm ảnh cho nhẹ
+                if (p.enabled && !p.title && !p.content) {
+                    alert('⚠️ Vui lòng nhập tiêu đề hoặc nội dung trước khi bật popup.');
+                    return;
+                }
             }
             db.ref('kimbao_sync_data/web_popup').set(p, error => {
                 if (error) { alert('❌ Lỗi lưu popup: ' + error.message); return; }
