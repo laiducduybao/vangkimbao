@@ -833,6 +833,32 @@
             word-wrap: break-word;
         }
 
+        .kb-popup-img {
+            display: block;
+            width: 100%;
+            height: auto;
+            max-height: 75vh;
+            object-fit: contain;
+            background: #000;
+        }
+
+        .kb-popup-box.is-img {
+            max-width: 640px;
+        }
+
+        .kb-popup-box.no-head .kb-popup-img {
+            border-radius: 10px 10px 0 0;
+        }
+
+        .kb-popup-box.no-head .kb-popup-close {
+            background: rgba(0, 0, 0, 0.55);
+            color: #fff;
+        }
+
+        .kb-popup-foot.pad-top {
+            padding-top: 14px;
+        }
+
         .kb-popup-foot {
             padding: 0 18px 18px;
             text-align: center;
@@ -861,8 +887,9 @@
         <div class="kb-popup-box">
             <div class="kb-popup-head" id="kb-popup-title"></div>
             <button type="button" class="kb-popup-close" id="kb-popup-x" aria-label="Đóng">&times;</button>
+            <img class="kb-popup-img" id="kb-popup-img" alt="" style="display:none">
             <div class="kb-popup-body" id="kb-popup-body"></div>
-            <div class="kb-popup-foot"><button type="button" class="kb-popup-ok" id="kb-popup-ok">Đã hiểu</button></div>
+            <div class="kb-popup-foot" id="kb-popup-foot"><button type="button" class="kb-popup-ok" id="kb-popup-ok">Đã hiểu</button></div>
         </div>
     </div>
 
@@ -1113,7 +1140,7 @@
         /* ===== Popup thông báo ===== */
         let kbPopupShownKey = null;
         function kbPopupKey(p) {
-            const str = (p.title || '') + '|' + (p.content || '') + '|' + (p.btn || '');
+            const str = (p.type || '') + '|' + (p.title || '') + '|' + (p.content || '') + '|' + (p.btn || '') + '|' + (p.img || '');
             let h = 0;
             for (let i = 0; i < str.length; i++) h = (h * 31 + str.charCodeAt(i)) | 0;
             return 'kb_popup_' + h;
@@ -1126,7 +1153,10 @@
         }
         function applyPopup(p) {
             const box = document.getElementById('kb-popup');
-            if (!p || p.enabled !== true || !(p.title || p.content)) {
+            const img = (p && p.type === 'image' && typeof p.img === 'string' &&
+                (/^data:image\/(png|jpeg|webp|gif);base64,[A-Za-z0-9+\/=]+$/.test(p.img) || /^https:\/\/[^\s"'<>]+$/.test(p.img))) ? p.img : '';
+            const isImg = !!(p && p.type === 'image');
+            if (!p || p.enabled !== true || (isImg ? !img : !(p.title || p.content))) {
                 box.classList.remove('show');
                 kbPopupShownKey = null;
                 return;
@@ -1139,8 +1169,33 @@
             }
             kbPopupShownKey = key;
             if (seen) return;
-            document.getElementById('kb-popup-title').textContent = p.title || 'Thông báo';
-            document.getElementById('kb-popup-body').textContent = p.content || '';
+            const titleEl = document.getElementById('kb-popup-title');
+            const bodyEl = document.getElementById('kb-popup-body');
+            const imgEl = document.getElementById('kb-popup-img');
+            const boxEl = box.querySelector('.kb-popup-box');
+            if (isImg) {
+                // Popup hình ảnh: tiêu đề & chú thích chỉ hiện khi có nhập
+                titleEl.textContent = p.title || '';
+                titleEl.style.display = p.title ? '' : 'none';
+                boxEl.classList.toggle('no-head', !p.title);
+                boxEl.classList.add('is-img');
+                imgEl.alt = p.title || 'Thông báo';
+                imgEl.src = img;
+                imgEl.style.display = 'block';
+                bodyEl.textContent = p.content || '';
+                bodyEl.style.display = p.content ? '' : 'none';
+                document.getElementById('kb-popup-foot').classList.toggle('pad-top', !p.content);
+            } else {
+                titleEl.textContent = p.title || 'Thông báo';
+                titleEl.style.display = '';
+                boxEl.classList.remove('no-head');
+                boxEl.classList.remove('is-img');
+                imgEl.style.display = 'none';
+                imgEl.removeAttribute('src');
+                bodyEl.textContent = p.content || '';
+                bodyEl.style.display = '';
+                document.getElementById('kb-popup-foot').classList.remove('pad-top');
+            }
             document.getElementById('kb-popup-ok').textContent = p.btn || 'Đã hiểu';
             box.classList.add('show');
         }
