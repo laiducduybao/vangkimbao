@@ -294,6 +294,55 @@
             display: none !important;
         }
 
+        /* THU NHỎ THEO MÀN HÌNH: --tv-sc = 1 trên màn hình từ 1280x720 trở lên (giữ nguyên như cũ),
+           nhỏ hơn 1 trên TV có độ phân giải thấp để mọi dòng sản phẩm luôn nằm trong màn hình.
+           (Các giá trị cố định ở trên vẫn dùng cho TV đời cũ không hỗ trợ calc/var.) */
+        body.tv-mode header {
+            padding: calc(25px * var(--tv-sc, 1)) calc(240px * var(--tv-sc, 1)) calc(10px * var(--tv-sc, 1)) calc(240px * var(--tv-sc, 1));
+        }
+        body.tv-mode header h1 {
+            font-size: calc(56px * var(--tv-sc, 1));
+        }
+        body.tv-mode .tv-address-sub {
+            font-size: calc(22px * var(--tv-sc, 1));
+        }
+        body.tv-mode .tv-right-panel {
+            top: calc(25px * var(--tv-sc, 1));
+            right: calc(40px * var(--tv-sc, 1));
+        }
+        body.tv-mode .tv-clock {
+            font-size: calc(32px * var(--tv-sc, 1));
+        }
+        body.tv-mode .main-container {
+            margin-top: calc(10px * var(--tv-sc, 1));
+        }
+        body.tv-mode .time-bar {
+            font-size: calc(18px * var(--tv-sc, 1));
+            padding: calc(8px * var(--tv-sc, 1));
+        }
+        body.tv-mode th {
+            font-size: calc(24px * var(--tv-sc, 1));
+            padding: calc(12px * var(--tv-sc, 1));
+        }
+        body.tv-mode th small {
+            font-size: calc(14px * var(--tv-sc, 1)) !important;
+        }
+
+        /* Màn hình dọc (hẹp): chia cột 40 - 30 - 30 để số giá đủ chỗ hiển thị to, rõ */
+        body.tv-mode.tv-rot table th:nth-child(1),
+        body.tv-mode.tv-rot table td:nth-child(1) {
+            width: 40% !important;
+        }
+        body.tv-mode.tv-rot table th:nth-child(2),
+        body.tv-mode.tv-rot table td:nth-child(2),
+        body.tv-mode.tv-rot table th:nth-child(3),
+        body.tv-mode.tv-rot table td:nth-child(3) {
+            width: 30% !important;
+        }
+        body.tv-mode.tv-rot .gold-type {
+            padding-left: 25px;
+        }
+
         /* ===================== HIỆU ỨNG TRANG TRÍ THEO MÙA ===================== */
         /* Lớp tuyết rơi phủ toàn màn hình — không chặn thao tác, nằm dưới màn hình "Nhấp để bật" */
         #fx-snow {
@@ -348,6 +397,42 @@
             100% { transform: translate(0, 110vh) rotate(-360deg); }
         }
 
+        /* ===================== TREO TV DỌC (XOAY NỘI DUNG 90°) =====================
+           Bật trong admin (Hướng màn hình TV) hoặc thêm ?xoay=90 / ?xoay=270 vào đường dẫn.
+           Toàn bộ trang được xoay; kích thước & vị trí do JS tính theo màn hình thật. */
+        html.tv-rot-html,
+        html.tv-rot-html body {
+            overflow: hidden;
+        }
+        body.tv-mode.tv-rot {
+            position: fixed;
+            top: 0;
+            left: 0;
+            -webkit-transform-origin: 0 0;
+            transform-origin: 0 0;
+        }
+        body.tv-rot #startOverlay {
+            width: 100%;
+            height: 100%;
+        }
+        /* Màn hình dọc: chiều cao nội dung = chiều rộng màn hình thật -> tuyết rơi theo vw */
+        body.tv-rot #fx-snow .flake {
+            animation-name: snowfallAR;
+        }
+        body.tv-rot #fx-snow .flake.sway-b {
+            animation-name: snowfallBR;
+        }
+        @keyframes snowfallAR {
+            0%   { transform: translate(0, 0) rotate(0deg); }
+            50%  { transform: translate(35px, 55vw) rotate(180deg); }
+            100% { transform: translate(0, 110vw) rotate(360deg); }
+        }
+        @keyframes snowfallBR {
+            0%   { transform: translate(0, 0) rotate(0deg); }
+            50%  { transform: translate(-35px, 55vw) rotate(-180deg); }
+            100% { transform: translate(0, 110vw) rotate(-360deg); }
+        }
+
         /* Dây đèn Noel chạy ngang mép trên màn hình */
         #fx-lights {
             position: fixed;
@@ -399,10 +484,14 @@
 
         .fx-decor.left {
             left: 30px;
+            transform-origin: left bottom;
+            transform: scale(var(--tv-sc, 1));
         }
 
         .fx-decor.right {
             right: 40px;
+            transform-origin: right bottom;
+            transform: scale(var(--tv-sc, 1));
         }
 
         .fx-decor svg {
@@ -472,6 +561,73 @@
             }
         }
 
+        /* LUÔN GIỮ TOÀN BỘ CÁC DÒNG SẢN PHẨM TRONG KHUNG MÀN HÌNH
+           Đo chiều cao màn hình thật (không dựa vào 100vh vì nhiều trình duyệt TV tính sai),
+           chia đều chiều cao cho các dòng; nếu chữ quá to khiến dòng cuối bị tràn xuống dưới
+           thì tự thu nhỏ chữ từng chút cho tới khi vừa. Khi đã vừa thì giữ nguyên cỡ chữ gốc. */
+        let lastFitVH = 0;
+        let tvRotate = 0;          // 0 = ngang (bình thường), 90 / 270 = treo TV dọc
+
+        // Đường dẫn có ?xoay=90 / ?xoay=270 / ?xoay=0 thì TV đó dùng hướng riêng, bỏ qua cài đặt admin
+        const urlRotateMatch = /[?&](?:xoay|rotate)=(-?\d+)/.exec(window.location.search);
+        const urlRotate = urlRotateMatch ? normRotate(urlRotateMatch[1]) : null;
+
+        function normRotate(v) {
+            v = parseInt(v, 10) || 0;
+            v = ((v % 360) + 360) % 360;
+            return (v === 90 || v === 270) ? v : 0;
+        }
+
+        // Kích thước màn hình thật (vật lý) của trình duyệt
+        function getPhysW() {
+            const a = window.innerWidth || 0;
+            const b = document.documentElement.clientWidth || 0;
+            return (a && b) ? Math.min(a, b) : (a || b);
+        }
+        function getPhysH() {
+            const a = window.innerHeight || 0;
+            const b = document.documentElement.clientHeight || 0;
+            return (a && b) ? Math.min(a, b) : (a || b);
+        }
+        // Kích thước khung nội dung (khi treo dọc thì đảo chiều rộng/cao)
+        function getScreenH() { return tvRotate ? getPhysW() : getPhysH(); }
+        function getScreenW() { return tvRotate ? getPhysH() : getPhysW(); }
+
+        function setRotate(deg) {
+            deg = (urlRotate !== null) ? urlRotate : normRotate(deg);
+            if (deg === tvRotate) return;
+            tvRotate = deg;
+            document.body.classList.toggle('tv-rot', !!tvRotate);
+            document.documentElement.classList.toggle('tv-rot-html', !!tvRotate);
+            fitTableRows();
+        }
+
+        // Đặt kích thước & phép xoay cho toàn trang
+        function layoutRotation() {
+            const b = document.body;
+            if (!tvRotate) {
+                b.style.width = '';
+                b.style.webkitTransform = '';
+                b.style.transform = '';
+                return;
+            }
+            const pw = getPhysW(), ph = getPhysH();
+            b.style.width = ph + 'px';
+            b.style.height = pw + 'px';
+            const t = (tvRotate === 90)
+                ? 'translateX(' + pw + 'px) rotate(90deg)'
+                : 'translateY(' + ph + 'px) rotate(-90deg)';
+            b.style.webkitTransform = t;
+            b.style.transform = t;
+        }
+
+        // Vị trí theo bố cục (không bị ảnh hưởng bởi phép xoay, khác với getBoundingClientRect)
+        function layoutTop(el) {
+            let y = 0;
+            while (el && el !== document.body) { y += el.offsetTop; el = el.offsetParent; }
+            return y;
+        }
+
         function fitTableRows() {
             const wrap  = document.querySelector('.table-wrapper');
             const thead = wrap ? wrap.querySelector('thead') : null;
@@ -481,15 +637,74 @@
                 r => !r.classList.contains('hide-tv')
             );
             if (visibleRows.length === 0) return;
-            const rowH = Math.floor((wrap.clientHeight - thead.offsetHeight) / visibleRows.length);
-            if (rowH <= 0) return;
-            visibleRows.forEach(r => { r.style.height = rowH + 'px'; });
+
+            const vh = getScreenH();
+            const vw = getScreenW();
+            if (!vh || !vw) return;
+            lastFitVH = vh;
+            document.body.style.height = vh + 'px';
+            layoutRotation();
+            const root = document.documentElement;
+            const lastRow = visibleRows[visibleRows.length - 1];
+            // Vừa khi: dòng cuối nằm trong màn hình và không ô nào bị tràn ngang (số giá quá dài)
+            const fits = () => {
+                if (layoutTop(lastRow) + lastRow.offsetHeight > vh + 1) return false;
+                for (let i = 0; i < visibleRows.length; i++) {
+                    const cs = visibleRows[i].cells;
+                    for (let j = 0; j < cs.length; j++) {
+                        if (cs[j].scrollWidth > cs[j].clientWidth + 1) return false;
+                    }
+                }
+                return true;
+            };
+
+            // Phần đầu & tiêu đề cột: giữ nguyên trên màn hình >= 1280x720, thu nhỏ theo tỉ lệ nếu nhỏ hơn
+            let sc = Math.min(1, vw / 1280, vh / 720);
+
+            for (let attempt = 0; attempt < 8; attempt++) {
+                root.style.setProperty('--tv-sc', sc.toFixed(3));
+
+                // Trả về cỡ chữ gốc trước khi đo lại
+                const cells = [];
+                visibleRows.forEach(r => {
+                    r.style.height = '';
+                    Array.from(r.cells).forEach(td => { td.style.fontSize = ''; cells.push(td); });
+                });
+                const baseSizes = cells.map(td => parseFloat(window.getComputedStyle(td).fontSize) || 32);
+
+                const avail = vh - layoutTop(wrap) - thead.offsetHeight;
+                const rowH = Math.floor(avail / visibleRows.length);
+                if (rowH > 0) {
+                    visibleRows.forEach(r => { r.style.height = rowH + 'px'; });
+                    // Chữ quá to so với dòng -> thu nhỏ dần cho tới khi vừa
+                    let k = 1, guard = 0;
+                    while (!fits() && k > 0.3 && guard++ < 40) {
+                        k -= 0.04;
+                        cells.forEach((td, i) => { td.style.fontSize = Math.round(baseSizes[i] * k) + 'px'; });
+                    }
+                    if (fits() && k >= 0.5) return;
+                }
+                if (sc <= 0.4) return;
+                // Vẫn chật (quá nhiều dòng / tên thương hiệu dài) -> thu nhỏ thêm phần đầu rồi thử lại
+                sc = Math.max(0.4, sc - 0.1);
+            }
         }
 
-        window.addEventListener('resize', fitTableRows);
+        window.addEventListener('resize', () => setTimeout(fitTableRows, 100));
+        window.addEventListener('orientationchange', () => setTimeout(fitTableRows, 300));
         ['fullscreenchange', 'webkitfullscreenchange'].forEach(ev =>
             document.addEventListener(ev, () => setTimeout(fitTableRows, 150))
         );
+        // Kiểm tra định kỳ: TV đổi kích thước/thoát toàn màn hình mà không báo sự kiện thì vẫn tự căn lại
+        setInterval(() => {
+            const tbody = document.getElementById('web-table-body');
+            const rows = tbody ? Array.from(tbody.querySelectorAll('tr')).filter(r => !r.classList.contains('hide-tv')) : [];
+            const vh = getScreenH();
+            const last = rows[rows.length - 1];
+            if (rows.length && (vh !== lastFitVH || layoutTop(last) + last.offsetHeight > vh + 1)) {
+                fitTableRows();
+            }
+        }, 3000);
 
         function updateClock() {
             const now = new Date();
@@ -650,9 +865,10 @@
 
             document.getElementById('live-time').innerText = "Dữ liệu máy chủ cập nhật lúc: " + (localTime ? localTime : "Mặc định hệ thống");
 
-            if (!serverData) return;
+            if (!serverData) { setRotate(0); fitTableRows(); return; }
 
             applyEffect(serverData.tv_effect || 'none');
+            setRotate(serverData.tv_rotate || 0);
 
             document.getElementById('tv-live-brand').innerText = serverData.tv_txt_brand || "Vàng Kim Bảo";
             document.getElementById('tv-live-address').innerText = serverData.tv_txt_address || "Số 259 Nguyễn Tất Thành, xã Nà Hang, tỉnh Tuyên Quang";
