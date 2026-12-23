@@ -934,6 +934,21 @@
             </div>
             <div class="row">
                 <div class="col">
+                    <label>Hướng màn hình TV</label>
+                    <select id="tv-rotate" onchange="applyTvRotate()">
+                        <option value="0">🖥️ Ngang (bình thường)</option>
+                        <option value="90">📱 Treo dọc – xoay nội dung 90° theo chiều kim đồng hồ</option>
+                        <option value="270">📱 Treo dọc – xoay nội dung 90° ngược chiều kim đồng hồ</option>
+                    </select>
+                    <div class="color-note" style="margin-top:8px;">
+                        Chọn xong là TV đổi ngay. Treo dọc mà chữ bị lộn ngược thì chọn kiểu treo dọc còn lại.
+                        Có nhiều TV treo khác hướng: thêm <b>?xoay=90</b>, <b>?xoay=270</b> hoặc <b>?xoay=0</b> vào cuối đường dẫn trang TV của từng máy
+                        (VD: tivi.html?xoay=90) để máy đó dùng hướng riêng.
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col">
                     <label>Ghi chú dưới bảng giá (Chỉ hiện Web)</label>
                     <input type="text" id="web-negotiable" value="Giá còn có thể thương lượng">
                     <div class="negotiable-controls">
@@ -1784,6 +1799,19 @@
             });
         }
 
+        /* ===================== HƯỚNG MÀN HÌNH TV ===================== */
+        function getTvRotate() {
+            const v = parseInt(document.getElementById('tv-rotate').value, 10);
+            return (v === 90 || v === 270) ? v : 0;
+        }
+
+        function applyTvRotate() {
+            const v = getTvRotate();
+            db.ref('kimbao_sync_data/tv_rotate').set(v, error => {
+                if (error) alert('❌ Lỗi đổi hướng màn hình: ' + error.message);
+            });
+        }
+
         /* ===================== LƯU & ĐỒNG BỘ ===================== */
         function saveAndSync() {
             let goldData = [];
@@ -1851,6 +1879,7 @@
                 vbtb_cloned_time: timeStr,
                 tv_txt_brand: document.getElementById('tv-brand').value,
                 tv_txt_address: document.getElementById('tv-address').value,
+                tv_rotate: getTvRotate(),
                 web_txt_negotiable: document.getElementById('web-negotiable').value,
                 web_negotiable_size: parseInt(document.getElementById('web-negotiable-size').value) || 20,
                 web_negotiable_visible: document.getElementById('web-negotiable-visible').checked,
@@ -1921,6 +1950,7 @@
 
                 if (serverData.tv_txt_brand) document.getElementById('tv-brand').value = serverData.tv_txt_brand;
                 if (serverData.tv_txt_address) document.getElementById('tv-address').value = serverData.tv_txt_address;
+                document.getElementById('tv-rotate').value = String([90, 270].indexOf(serverData.tv_rotate) >= 0 ? serverData.tv_rotate : 0);
 
                 if (serverData.web_txt_negotiable) document.getElementById('web-negotiable').value = serverData.web_txt_negotiable;
                 if (serverData.web_negotiable_size) {
